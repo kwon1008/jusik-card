@@ -42,8 +42,6 @@ input:focus{outline:none}
 <button onClick="{{d.pick}}" style="flex:none;border:0;border-radius:20px;padding:14px 20px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:5px;{{d.bg}}">
 <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:22px;font-weight:700">{{d.title}}</span><span style="font-size:12px;opacity:0.85">{{d.badge}}</span></div>
 <span style="font-size:15px;font-weight:700">{{d.note}}</span>
-<sc-for list="{{d.why}}" as="w" hint-placeholder-count="3"><span style="font-size:12px;line-height:1.4;opacity:0.92"><b>{{w.n}}</b> {{w.why}}</span></sc-for>
-<span style="font-size:11.5px;opacity:0.8">{{d.sub}}</span>
 </button>
 </sc-for>
 </div>
@@ -98,6 +96,28 @@ input:focus{outline:none}
 </button>
 </div>
 </sc-if>
+</sc-if>
+
+<sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 12px 12px;display:flex;align-items:center;gap:4px">
+<button onClick="{{toStart}}" aria-label="처음으로" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span style="font-size:22px;font-weight:700">{{dayTitle}}</span>
+</div>
+<div style="flex:1;overflow-y:auto;padding:4px 20px 24px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{dayRows}}" as="s" hint-placeholder-count="3">
+<button onClick="{{s.open}}" style="text-align:left;border:1px solid #E5E7EB;background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:600;color:#111827">{{s.name}}</span><span style="font-size:12px;color:#6B7280">{{s.count}}</span></div>
+<div style="font-size:13px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.preview}}</div>
+</div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</sc-for>
+<button onClick="{{openDayAll}}" style="margin-top:6px;text-align:left;border:0;border-radius:14px;padding:18px 16px;display:flex;align-items:center;gap:14px;color:#fff;{{dayBg}}">
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:18px;font-weight:700">전체 테스트</span><span style="font-size:13px;opacity:0.85">{{dayAllSub}}</span></div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</div>
 </sc-if>
 
 <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
@@ -336,7 +356,7 @@ function conv(n,scope){
     props[n.namespaceURI==='http://www.w3.org/2000/svg'&&a.name==='viewbox'?'viewBox':name]=v;}
   return h(tag,props,...kids(n,scope));}
 let lastVals=null,guard=false;
-const BACK={home:v=>v.hasQ?v.clearQ:v.toStart,detail:v=>v.toHome,set:v=>v.toHome,secs:v=>v.secBack,modes:v=>v.modesBack,study:v=>v.toBack,game:v=>v.toBack,again:v=>v.againNo,done:v=>v.toBack};
+const BACK={home:v=>v.hasQ?v.clearQ:v.toStart,detail:v=>v.toHome,set:v=>v.toHome,secs:v=>v.secBack,day:v=>v.toStart,modes:v=>v.modesBack,study:v=>v.toBack,game:v=>v.toBack,again:v=>v.againNo,done:v=>v.toBack};
 function syncGuard(){const sc=inst.state.screen;if(sc&&sc!=='start'&&!guard){history.pushState({jc:1},'');guard=true;}}
 window.addEventListener('popstate',()=>{guard=false;const sc=inst.state.screen;const f=BACK[sc]&&lastVals&&BACK[sc](lastVals);if(f){f();}});
 function draw(){const vals=inst.renderVals();lastVals=vals;const scope=Object.assign({},vals);render(h('div',{style:'display:contents'},...kids(tplRoot,scope)),root);syncGuard();}
@@ -368,7 +388,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function first(c){return c[3]||c[1].split('\n')[0];}
 class Component extends DCLogic {
 constructor(p){super(p);this.state={market:'kr',screen:'start',setId:null,mode:'memo',queue:[],pos:0,round:1,done:{},cover:true,next:[],stars:{},typed:'',fb:null,hint:false,wrong:{},
-  phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
+  phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
 loadDays(){try{fetch('today.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.days)||!j.days.length)return;const names=new Set();for(const m of MARKETS)for(const x of m.sets)names.add(x.name);
   const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,why:p.why||''}))})).filter(d=>d.key&&d.picks.length);
@@ -379,13 +399,16 @@ review(){const l=this.wrongList();if(!l.length)return;this.stopTimer();
 componentWillUnmount(){this.stopTimer();}
 stopTimer(){if(this.timer){clearInterval(this.timer);this.timer=null;}}
 mk(){return MARKETS.find(m=>m.id===this.state.market);}
+vcards(n){return UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.filter(x=>x.name===n).map(x=>x.cards)))));}
 cur(){const m=this.mk(),sc=this.state.scope;
+  if(this.state.vset&&sc==='set')return {name:this.state.vset,cards:this.vcards(this.state.vset)};
   if(sc==='market')return this._mset||(this._mset={});
   return m.sets.find(x=>x.id===this.state.setId)||m.sets[0];}
 scopeCards(){const sc=this.state.scope,m=this.mk();
   const ok=x=>(this.state.sel||[]).indexOf(x.name)>=0;
   if(sc==='all')return UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.filter(ok).map(x=>x.cards)))));
   if(sc==='market')return UNIQ([].concat(...m.sets.filter(ok).map(x=>x.cards)));
+  if(this.state.vset)return this.vcards(this.state.vset);
   return (m.sets.find(x=>x.id===this.state.setId)||m.sets[0]).cards;}
 secList(){const ms=this.state.scope==='all'?MARKETS:[this.mk()];const out=[];
   for(const k of ms)for(const x of k.sets){let o=out.find(y=>y.name===x.name);if(!o){o={name:x.name,cards:[]};out.push(o);}o.cards=o.cards.concat(x.cards);}
@@ -490,11 +513,17 @@ renderVals(){
     secBtn:s.sel.length?s.sel.length+'개 섹터 · '+cs.length+'종목 선택':'섹터를 골라주세요',
     secBtnStyle:s.sel.length?'background:'+(s.scope==='all'?'#6D28D9':BG[m.id])+';color:#fff':'background:#E5E7EB;color:#9CA3AF',
     modeBtns:MODE_BTNS.map(x=>({label:x[1],bg:'background:'+x[2],pick:()=>this.runMode(x[0])})),
-    modesBack:()=>this.leave(s.scope==='set'?'set':s.today?'start':'secs'),
-    openAll:()=>this.setState({scope:'all',screen:'secs',sel:[],today:false}),
-    openMarketAll:()=>this.setState({scope:'market',screen:'secs',sel:[],today:false}),
-    dayCards:DAYS.map(d=>({title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.map(p=>p.n).join(' · '),why:d.picks.map(p=>({n:p.n,why:p.why})),sub:d.date,
-      pick:()=>this.setState({scope:'all',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,q:''})})),
+    modesBack:()=>this.leave(s.scope==='set'?'set':s.today?'day':'secs'),
+    openAll:()=>this.setState({scope:'all',screen:'secs',sel:[],today:false,vset:null}),
+    openMarketAll:()=>this.setState({scope:'market',screen:'secs',sel:[],today:false,vset:null}),
+    dayCards:DAYS.map(d=>({title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.map(p=>p.n).join(' · '),
+      pick:()=>this.setState({screen:'day',today:d.key,scope:'set',vset:null,q:''})})),
+    isDay:s.screen==='day',
+    ...(()=>{const d=DAYS.find(x=>x.key===s.today)||DAYS[0];
+      const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);return {name:p.n,count:cs2.length+'종목',preview:cs2.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',scope:'set',vset:p.n})};});
+      const all=UNIQ([].concat(...d.picks.map(p=>this.vcards(p.n)))).length;
+      return {dayTitle:d.title,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
+        openDayAll:()=>this.setState({scope:'all',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,vset:null})};})(),
 
     allSub:'국장 · 미장 '+UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.map(x=>x.cards))))).length+'종목 한 번에',
     marketAllSub:'모든 섹터 '+UNIQ([].concat(...m.sets.map(x=>x.cards))).length+'종목 한 번에',marketBg:'background:'+BG[m.id],
@@ -518,11 +547,11 @@ renderVals(){
         if(dy>110){this.setState({dragY:700,anim:true});setTimeout(()=>{this.setCover(false);this.setState({dragY:0,anim:false});},220);}
         else this.setState({dragY:0,anim:true});}},isAgain:s.screen==='again',againYes:()=>this.start('memo'),againNo:()=>this.leave(s.scope==='all'?'start':'home'),
     isMemo:s.mode==='memo',isSpell:s.mode==='spell',isTest:s.mode==='test',
-    starts:MARKETS.map(x=>{const n=UNIQ([].concat(...x.sets.map(k=>k.cards))).length;return {label:x.label,note:x.id==='kr'?'코스피 232 · 코스닥 301':'',summary:x.sets.length+'개 클래스 · '+n+'종목',bg:'background:'+BG[x.id],pick:()=>this.setState({market:x.id,screen:'home',q:''})};}),
-    sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목',preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set'})})),
-    marketLabel:m.label,setName:set.name,cardCount:cs.length,
+    starts:MARKETS.map(x=>{const n=UNIQ([].concat(...x.sets.map(k=>k.cards))).length;return {label:x.label,note:x.id==='kr'?'코스피 232 · 코스닥 301':'',summary:x.sets.length+'개 클래스 · '+n+'종목',bg:'background:'+BG[x.id],pick:()=>this.setState({market:x.id,screen:'home',q:'',vset:null,today:false})};}),
+    sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목',preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set',vset:null})})),
+    marketLabel:s.vset?'국장 · 미장':m.label,setName:set.name,cardCount:cs.length,
     cards:cs.map(k=>({name:k[0]})),
-    toStart:()=>this.leave('start'),toHome:()=>this.leave('home'),toSet:()=>this.leave('set'),
+    toStart:()=>this.setState({screen:'start',vset:null,dragX:0,dragY:0,anim:false}),toDay:()=>this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}),toHome:()=>s.vset?this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}):this.leave('home'),toSet:()=>this.leave('set'),
     startMemo:()=>this.start('memo'),startSpell:()=>this.start('spell'),startTest:()=>this.start('test'),startGame:()=>this.startGame(),
     progressText:answered+' / '+total,
     roundText:s.mode==='spell'?'스펠':s.mode==='memo'?'암기':s.round+'라운드',
