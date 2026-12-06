@@ -39,9 +39,9 @@ input:focus{outline:none}
 <span style="font-size:14px;opacity:0.85">{{allSub}}</span>
 </button>
 <sc-for list="{{dayCards}}" as="d" hint-placeholder-count="2">
-<button onClick="{{d.pick}}" style="flex:none;border:0;border-radius:20px;padding:14px 20px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:5px;{{d.bg}}">
-<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:22px;font-weight:700">{{d.title}}</span><span style="font-size:12px;opacity:0.85">{{d.badge}}</span></div>
-<span style="font-size:15px;font-weight:700">{{d.note}}</span>
+<button onClick="{{d.pick}}" style="flex:1;min-height:0;border:0;border-radius:22px;padding:24px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;{{d.bg}}">
+<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:32px;font-weight:700">{{d.title}}</span><span style="font-size:13px;opacity:0.85">{{d.badge}}</span></div>
+<span style="font-size:15px;font-weight:600;line-height:1.45">{{d.note}}</span>
 </button>
 </sc-for>
 </div>
@@ -101,13 +101,13 @@ input:focus{outline:none}
 <sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
 <div style="padding:16px 12px 12px;display:flex;align-items:center;gap:4px">
 <button onClick="{{toStart}}" aria-label="처음으로" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<span style="font-size:22px;font-weight:700">{{dayTitle}}</span>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:22px;font-weight:700">{{dayTitle}}</span><span style="font-size:12px;color:#6B7280">{{dayDate}}</span></div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:4px 20px 24px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{dayRows}}" as="s" hint-placeholder-count="3">
 <button onClick="{{s.open}}" style="text-align:left;border:1px solid #E5E7EB;background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
-<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:600;color:#111827">{{s.name}}</span><span style="font-size:12px;color:#6B7280">{{s.count}}</span></div>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:600;color:#111827">{{s.name}}</span><sc-if value="{{s.hasRate}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:700;{{s.rateStyle}}">{{s.rate}}</span></sc-if><span style="font-size:12px;color:#6B7280">{{s.count}}</span></div>
 <div style="font-size:13px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.preview}}</div>
 </div>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -371,15 +371,15 @@ const MARKETS = [{"id": "kr", "label": "국장", "sets": [{"id": "r1", "name": "
 const BG={kr:'#1D4ED8',us:'#111827'};
 const GAME_SEC=180;
 const DAYS=[
-{key:'y',title:'어제의 섹터',badge:'AI 선정',bg:'#B45309',date:"12/4(금) 마감 기준 · 업종 평균이 코스피(-5.0%)보다 덜 빠졌거나 올랐던 곳",picks:[
- {n:"보안",why:"양자보안·PQC 테마가 급락장에서 상대 강세(엑스게이트 +24.6%)"},
- {n:"AI·소프트웨어",why:"소프트웨어 업종 평균 +3.6%, 거래대금 3.0조원(거래대금 상위 200종목 기준)"},
- {n:"인터넷·IT서비스",why:"IT서비스는 전날부터 강세, 소프트웨어 업종에 포함돼 같이 상승"}]},
-{key:'t',title:'오늘의 섹터',badge:'AI 선정',bg:'#0F766E',date:'12/7(월) 장 대비 · 밤사이 美에서 크게 움직인 곳',picks:[
- {n:'반도체',why:'美 필라델피아 반도체지수 -6.4%, 월요일 국장 영향 주시'},
- {n:'반도체 장비',why:'애플라이드 머티리얼스 -6.5% 등 장비주 동반 약세'},
- {n:'AI 인프라·서버',why:'코어위브 -12%, 슈퍼마이크로·델 하락'},
- {n:'AI·소프트웨어',why:'오픈AI 매출 목표 미달 보도가 직접 재료'}]}];
+{key:"y",title:"어제의 섹터",badge:"AI 선정",bg:"#B45309",date:"12/4(금) 국장 마감 기준 · 코스피 -5.0% 대비 상대 강세",picks:[
+ {n:"AI·소프트웨어",rate:"+3.6%",why:"소프트웨어 업종 평균 +3.6%, 거래대금 3.0조원 (거래대금 상위 200종목 기준)"},
+ {n:"화장품",rate:"-2.9%",why:"화장품 업종 평균 -2.9%, 코스피보다 2.1%p 덜 하락 (5종목, 거래대금 2,359억원)"},
+ {n:"건설·건자재",rate:"-3.4%",why:"건설·건자재 업종 평균 -3.4%, 코스피보다 1.6%p 덜 하락 (4종목, 거래대금 3,615억원)"}]},
+{key:"t",title:"오늘의 섹터",badge:"AI 선정",bg:"#0F766E",date:"12/4(금) 美장 마감 기준 · 12/7(월) 국장 대비, 밤사이 크게 움직인 곳",picks:[
+ {n:"반도체",rate:"-6.4%",why:"美 필라델피아 반도체지수 -6.4%, 월요일 국장 영향 주시"},
+ {n:"반도체 장비",rate:"",why:"애플라이드 머티리얼스 -6.5% 등 장비주 동반 약세"},
+ {n:"AI 인프라·서버",rate:"",why:"코어위브 -12%, 슈퍼마이크로·델 하락"},
+ {n:"AI·소프트웨어",rate:"",why:"오픈AI 매출 목표 미달 보도가 직접 재료"}]}];
 const SEC={};for(const m of MARKETS)for(const x of m.sets)for(const c of x.cards){if(SEC[c[0]])SEC[c[0]].sector+=' · '+x.name;else SEC[c[0]]={sector:x.name,market:m.label};}
 const UNIQ=a=>{const s=new Set();return a.filter(c=>s.has(c[0])?false:(s.add(c[0]),true));};
 const MODE_BTNS=[['memo','암기','#1D4ED8'],['spell','스펠','#6D28D9'],['game','게임','#15803D'],['test','테스트','#C2410C']];
@@ -391,7 +391,7 @@ constructor(p){super(p);this.state={market:'kr',screen:'start',setId:null,mode:'
   phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
 loadDays(){try{fetch('today.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.days)||!j.days.length)return;const names=new Set();for(const m of MARKETS)for(const x of m.sets)names.add(x.name);
-  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,why:p.why||''}))})).filter(d=>d.key&&d.picks.length);
+  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,rate:p.rate||'',why:p.why||''}))})).filter(d=>d.key&&d.picks.length);
   if(days.length){DAYS.length=0;days.forEach(d=>DAYS.push(d));this.forceUpdate();}}).catch(()=>{});}catch(_){}}
 wrongList(){const s=this.state;if(s.mode==='spell')return Object.keys(s.wrong).map(Number);if(s.mode==='game'&&s.g)return Object.keys(s.g.wrong||{}).map(Number);return [];}
 review(){const l=this.wrongList();if(!l.length)return;this.stopTimer();
@@ -520,9 +520,9 @@ renderVals(){
       pick:()=>this.setState({screen:'day',today:d.key,scope:'set',vset:null,q:''})})),
     isDay:s.screen==='day',
     ...(()=>{const d=DAYS.find(x=>x.key===s.today)||DAYS[0];
-      const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);return {name:p.n,count:cs2.length+'종목',preview:cs2.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',scope:'set',vset:p.n})};});
+      const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);const rt=String(p.rate||'').trim();return {name:p.n,rate:rt,hasRate:!!rt,rateStyle:'color:'+(rt.startsWith('+')?'#DC2626':rt.startsWith('-')?'#2563EB':'#6B7280'),count:cs2.length+'종목',preview:cs2.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',scope:'set',vset:p.n})};});
       const all=UNIQ([].concat(...d.picks.map(p=>this.vcards(p.n)))).length;
-      return {dayTitle:d.title,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
+      return {dayTitle:d.title,dayDate:d.date,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
         openDayAll:()=>this.setState({scope:'all',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,vset:null})};})(),
 
     allSub:'국장 · 미장 '+UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.map(x=>x.cards))))).length+'종목 한 번에',
