@@ -104,6 +104,7 @@ input:focus{outline:none}
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:22px;font-weight:700">{{dayTitle}}</span><span style="font-size:12px;color:#6B7280">{{dayDate}}</span></div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:4px 20px 24px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{dayEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:48px 0;text-align:center;font-size:14px;color:#6B7280">국장 마감 후에 오늘의 섹터가 올라와요.</div></sc-if>
 <sc-for list="{{dayRows}}" as="s" hint-placeholder-count="3">
 <button onClick="{{s.open}}" style="text-align:left;border:1px solid #E5E7EB;background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
@@ -113,10 +114,10 @@ input:focus{outline:none}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </button>
 </sc-for>
-<button onClick="{{openDayAll}}" style="margin-top:6px;text-align:left;border:0;border-radius:14px;padding:18px 16px;display:flex;align-items:center;gap:14px;color:#fff;{{dayBg}}">
+<sc-if value="{{hasDayRows}}" hint-placeholder-val="{{ true }}"><button onClick="{{openDayAll}}" style="margin-top:6px;text-align:left;border:0;border-radius:14px;padding:18px 16px;display:flex;align-items:center;gap:14px;color:#fff;{{dayBg}}">
 <div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:18px;font-weight:700">전체 테스트</span><span style="font-size:13px;opacity:0.85">{{dayAllSub}}</span></div>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-</button>
+</button></sc-if>
 </div>
 </sc-if>
 
@@ -371,16 +372,16 @@ const MARKETS = [{"id": "kr", "label": "국장", "sets": [{"id": "r1", "name": "
 const BG={kr:'#1D4ED8',us:'#111827'};
 const GAME_SEC=180;
 const DAYS=[
-{key:"y",title:"어제의 섹터",badge:"주도섹터",bg:"#B45309",date:"12/4(금) 국장 마감 기준 · 거래대금이 가장 많이 몰린 주도 업종",picks:[
- {n:"반도체",rate:"-5.9%",why:"거래대금 17.0조원으로 1위, 업종 평균 -5.9% (거래대금 상위 200종목 기준)"},
- {n:"AI·소프트웨어",rate:"+3.6%",why:"거래대금 3.0조원으로 2위, 주요 업종 중 거의 유일하게 상승 (평균 +3.6%)"},
- {n:"전자·IT부품",rate:"-4.0%",why:"거래대금 2.2조원으로 3위, 업종 평균 -4.0%"},
- {n:"전력기기·전선",rate:"-9.8%",why:"거래대금 1.2조원, 업종 평균 -9.8%로 낙폭이 컸음"}]},
-{key:"t",title:"오늘의 섹터",badge:"AI 선정",bg:"#0F766E",date:"12/4(금) 美장 마감 기준 · 12/7(월) 국장 대비, 밤사이 크게 움직인 곳",picks:[
- {n:"반도체",rate:"-6.4%",why:"美 필라델피아 반도체지수 -6.4%, 월요일 국장 영향 주시"},
- {n:"반도체 장비",rate:"",why:"애플라이드 머티리얼스 -6.5% 등 장비주 동반 약세"},
- {n:"AI 인프라·서버",rate:"",why:"코어위브 -12%, 슈퍼마이크로·델 하락"},
- {n:"AI·소프트웨어",rate:"",why:"오픈AI 매출 목표 미달 보도가 직접 재료"}]}];
+{key:"y",title:"어제의 섹터",badge:"급등락 섹터",bg:"#B45309",date:"12/3(목) 국장 마감 기준 · 코스피 +3.2% 대비 가장 크게 오른 업종",picks:[
+ {n:"원전",rate:"+16.5%",why:"원전·SMR 업종 평균 +16.5% (4종목, 거래대금 3,381억원)"},
+ {n:"AI·소프트웨어",rate:"+15.5%",why:"소프트웨어 업종 평균 +15.5% (14종목, 거래대금 1.9조원)"},
+ {n:"통신·통신장비",rate:"+11.4%",why:"통신장비 업종 평균 +11.4% (7종목, 거래대금 3,108억원)"},
+ {n:"우주항공",rate:"+10.3%",why:"우주항공 업종 평균 +10.3% (5종목, 거래대금 2,988억원)"}]},
+{key:"t",title:"오늘의 섹터",badge:"급등락 섹터",bg:"#0F766E",date:"12/4(금) 국장 마감 기준 · 코스피 -5.0% 대비 가장 크게 움직인 업종",picks:[
+ {n:"AI·소프트웨어",rate:"+3.6%",why:"소프트웨어 업종 평균 +3.6%, 하락장에서 홀로 상승 (20종목)"},
+ {n:"로봇",rate:"-10.4%",why:"AI로봇 업종 평균 -10.4% (6종목, 거래대금 6,189억원)"},
+ {n:"전력기기·전선",rate:"-9.8%",why:"전력·에너지장비 업종 평균 -9.8% (11종목, 거래대금 1.2조원)"},
+ {n:"원전",rate:"-8.1%",why:"원전·SMR 업종 평균 -8.1% (3종목, 거래대금 3,030억원)"}]}];
 const SEC={};for(const m of MARKETS)for(const x of m.sets)for(const c of x.cards){if(SEC[c[0]])SEC[c[0]].sector+=' · '+x.name;else SEC[c[0]]={sector:x.name,market:m.label};}
 const UNIQ=a=>{const s=new Set();return a.filter(c=>s.has(c[0])?false:(s.add(c[0]),true));};
 const MODE_BTNS=[['memo','암기','#1D4ED8'],['spell','스펠','#6D28D9'],['game','게임','#15803D'],['test','테스트','#C2410C']];
@@ -392,7 +393,7 @@ constructor(p){super(p);this.state={market:'kr',screen:'start',setId:null,mode:'
   phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
 loadDays(){try{fetch('today.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.days)||!j.days.length)return;const names=new Set();for(const m of MARKETS)for(const x of m.sets)names.add(x.name);
-  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,rate:p.rate||'',why:p.why||''}))})).filter(d=>d.key&&d.picks.length);
+  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,rate:p.rate||'',why:p.why||''}))})).filter(d=>d.key);
   if(days.length){DAYS.length=0;days.forEach(d=>DAYS.push(d));this.forceUpdate();}}).catch(()=>{});}catch(_){}}
 wrongList(){const s=this.state;if(s.mode==='spell')return Object.keys(s.wrong).map(Number);if(s.mode==='game'&&s.g)return Object.keys(s.g.wrong||{}).map(Number);return [];}
 review(){const l=this.wrongList();if(!l.length)return;this.stopTimer();
@@ -400,7 +401,7 @@ review(){const l=this.wrongList();if(!l.length)return;this.stopTimer();
 componentWillUnmount(){this.stopTimer();}
 stopTimer(){if(this.timer){clearInterval(this.timer);this.timer=null;}}
 mk(){return MARKETS.find(m=>m.id===this.state.market);}
-vcards(n){return UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.filter(x=>x.name===n).map(x=>x.cards)))));}
+vcards(n){return UNIQ([].concat(...MARKETS.filter(k=>k.id==='kr').map(k=>[].concat(...k.sets.filter(x=>x.name===n).map(x=>x.cards)))));}
 cur(){const m=this.mk(),sc=this.state.scope;
   if(this.state.vset&&sc==='set')return {name:this.state.vset,cards:this.vcards(this.state.vset)};
   if(sc==='market')return this._mset||(this._mset={});
@@ -498,8 +499,8 @@ renderVals(){
     ...(()=>{const d=s.detail&&UNIQ([].concat(...m.sets.map(x=>x.cards))).find(k=>k[0]===s.detail);
       return {dName:d?d[0]:'',dSector:d&&SEC[d[0]]?SEC[d[0]].sector:'',dLines:d?d[1].split('\n').map(t=>({text:t})):[]};})(),
     isStart:s.screen==='start',isHome:s.screen==='home',isSet:s.screen==='set',isStudy:s.screen==='study',isGame:s.screen==='game',isDone:s.screen==='done',isModes:s.screen==='modes',
-    scopeName:s.today&&s.scope==='all'?DAYS.find(d=>d.key===s.today).title:s.scope==='set'?set.name:(s.sel.length===this.secList().length?(s.scope==='all'?'전체 시장':m.label+' 전체'):s.sel.length===1?s.sel[0]:s.sel.length+'개 섹터'),
-    scopeSub:s.today&&s.scope==='all'?DAYS.find(d=>d.key===s.today).picks.map(p=>p.n).join(' · ')+' · '+cs.length+'종목':(s.scope==='all'?'국장 · 미장':m.label)+' · '+s.sel.length+'개 섹터 · '+cs.length+'종목',
+    scopeName:s.today&&s.scope!=='set'?DAYS.find(d=>d.key===s.today).title:s.scope==='set'?set.name:(s.sel.length===this.secList().length?(s.scope==='all'?'전체 시장':m.label+' 전체'):s.sel.length===1?s.sel[0]:s.sel.length+'개 섹터'),
+    scopeSub:s.today&&s.scope!=='set'?DAYS.find(d=>d.key===s.today).picks.map(p=>p.n).join(' · ')+' · '+cs.length+'종목':(s.scope==='all'?'국장 · 미장':m.label)+' · '+s.sel.length+'개 섹터 · '+cs.length+'종목',
     isSecs:s.screen==='secs',
     secTitle:s.today?'오늘의 섹터':s.scope==='all'?'전체 시장':m.label,
     secRows:(()=>{const L=this.secList();const all=s.sel.length===L.length;
@@ -517,14 +518,14 @@ renderVals(){
     modesBack:()=>this.leave(s.scope==='set'?'set':s.today?'day':'secs'),
     openAll:()=>this.setState({scope:'all',screen:'secs',sel:[],today:false,vset:null}),
     openMarketAll:()=>this.setState({scope:'market',screen:'secs',sel:[],today:false,vset:null}),
-    dayCards:DAYS.map(d=>({title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.map(p=>p.n).join(' · '),
+    dayCards:DAYS.map(d=>({title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.length?d.picks.map(p=>p.n).join(' · '):'장 마감 후에 업데이트돼요',
       pick:()=>this.setState({screen:'day',today:d.key,scope:'set',vset:null,q:''})})),
     isDay:s.screen==='day',
     ...(()=>{const d=DAYS.find(x=>x.key===s.today)||DAYS[0];
       const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);const rt=String(p.rate||'').trim();return {name:p.n,rate:rt,hasRate:!!rt,rateStyle:'color:'+(rt.startsWith('+')?'#DC2626':rt.startsWith('-')?'#2563EB':'#6B7280'),count:cs2.length+'종목',preview:cs2.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',scope:'set',vset:p.n})};});
       const all=UNIQ([].concat(...d.picks.map(p=>this.vcards(p.n)))).length;
-      return {dayTitle:d.title,dayDate:d.date,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
-        openDayAll:()=>this.setState({scope:'all',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,vset:null})};})(),
+      return {dayEmpty:!d.picks.length,hasDayRows:d.picks.length>0,dayTitle:d.title,dayDate:d.date,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
+        openDayAll:()=>this.setState({scope:'market',market:'kr',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,vset:null})};})(),
 
     allSub:'국장 · 미장 '+UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.map(x=>x.cards))))).length+'종목 한 번에',
     marketAllSub:'모든 섹터 '+UNIQ([].concat(...m.sets.map(x=>x.cards))).length+'종목 한 번에',marketBg:'background:'+BG[m.id],
@@ -550,7 +551,7 @@ renderVals(){
     isMemo:s.mode==='memo',isSpell:s.mode==='spell',isTest:s.mode==='test',
     starts:MARKETS.map(x=>{const n=UNIQ([].concat(...x.sets.map(k=>k.cards))).length;return {label:x.label,note:x.id==='kr'?'코스피 232 · 코스닥 301':'',summary:x.sets.length+'개 클래스 · '+n+'종목',bg:'background:'+BG[x.id],pick:()=>this.setState({market:x.id,screen:'home',q:'',vset:null,today:false})};}),
     sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목',preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set',vset:null})})),
-    marketLabel:s.vset?'국장 · 미장':m.label,setName:set.name,cardCount:cs.length,
+    marketLabel:s.vset?'국장':m.label,setName:set.name,cardCount:cs.length,
     cards:cs.map(k=>({name:k[0]})),
     toStart:()=>this.setState({screen:'start',vset:null,dragX:0,dragY:0,anim:false}),toDay:()=>this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}),toHome:()=>s.vset?this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}):this.leave('home'),toSet:()=>this.leave('set'),
     startMemo:()=>this.start('memo'),startSpell:()=>this.start('spell'),startTest:()=>this.start('test'),startGame:()=>this.startGame(),
