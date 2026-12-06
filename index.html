@@ -109,7 +109,7 @@ input:focus{outline:none}
 <button onClick="{{s.open}}" style="text-align:left;border:1px solid #E5E7EB;background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px"><span style="font-size:17px;font-weight:600;color:#111827;white-space:nowrap">{{s.name}}</span><sc-if value="{{s.hasRate}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:700;{{s.rateStyle}}">{{s.rate}}</span></sc-if><span style="font-size:12px;color:#6B7280">{{s.count}}</span></div>
-<div style="font-size:13px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><sc-for list="{{s.pv}}" as="v" hint-placeholder-count="3"><span>{{v.t}}</span><sc-if value="{{v.hasR}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;{{v.rs}}"> {{v.r}}</span></sc-if><span> · </span></sc-for></div>
+<div style="font-size:13px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.preview}}</div>
 </div>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
 </button>
@@ -383,6 +383,8 @@ const DAYS=[
  {n:"로봇",rate:"-10.4%",why:"AI로봇 업종 평균 -10.4% (6종목, 거래대금 6,189억원)"},
  {n:"전력기기·전선",rate:"-9.8%",why:"전력·에너지장비 업종 평균 -9.8% (11종목, 거래대금 1.2조원)"},
  {n:"원전",rate:"-8.1%",why:"원전·SMR 업종 평균 -8.1% (3종목, 거래대금 3,030억원)"}]}];
+const MKN=n=>MKT[n]==='P'?'코스피':MKT[n]==='Q'?'코스닥':'';
+const WM=n=>SEC[n]&&SEC[n].market==='국장'&&MKN(n)?MKN(n)+' · ':'';
 const SEC={};for(const m of MARKETS)for(const x of m.sets)for(const c of x.cards){if(SEC[c[0]])SEC[c[0]].sector+=' · '+x.name;else SEC[c[0]]={sector:x.name,market:m.label};}
 const MKB=cs=>{let p=0,q=0;cs.forEach(c=>{const v=MKT[c[0]];if(v==='P')p++;else if(v==='Q')q++;});return [p?'코스피 '+p:'',q?'코스닥 '+q:''].filter(Boolean).join(' · ');};
 const UNIQ=a=>{const s=new Set();return a.filter(c=>s.has(c[0])?false:(s.add(c[0]),true));};
@@ -494,12 +496,12 @@ renderVals(){
       cells.push({isName:false,text:b!=null?first(cs[b]):'',pick:()=>this.gPick('R',r),style:st('R',r,b==null)+';font-size:13px;line-height:1.45;text-align:left;color:#4B4F58'});}}
   return {
     q:s.q,hasQ:!!s.q.trim(),noQ:!s.q.trim(),onQ:e=>this.setState({q:e.target.value}),clearQ:()=>this.setState({q:''}),
-    results:this.search().slice(0,80).map(k=>({name:k[0],sector:SEC[k[0]]?SEC[k[0]].sector:'',short:first(k),open:()=>this.setState({screen:'detail',detail:k[0]})})),
+    results:this.search().slice(0,80).map(k=>({name:k[0],sector:SEC[k[0]]?WM(k[0])+SEC[k[0]].sector:'',short:first(k),open:()=>this.setState({screen:'detail',detail:k[0]})})),
     resultCount:(()=>{const n=this.search().length;return n?n+'개 종목'+(n>80?' (상위 80개 표시)':''):'';})(),
     noResult:!!s.q.trim()&&!this.search().length,
     isDetail:s.screen==='detail',
     ...(()=>{const d=s.detail&&UNIQ([].concat(...m.sets.map(x=>x.cards))).find(k=>k[0]===s.detail);
-      return {dName:d?d[0]:'',dSector:d&&SEC[d[0]]?SEC[d[0]].sector:'',dLines:d?d[1].split('\n').map(t=>({text:t})):[]};})(),
+      return {dName:d?d[0]:'',dSector:d&&SEC[d[0]]?WM(d[0])+SEC[d[0]].sector:'',dLines:d?d[1].split('\n').map(t=>({text:t})):[]};})(),
     isStart:s.screen==='start',isHome:s.screen==='home',isSet:s.screen==='set',isStudy:s.screen==='study',isGame:s.screen==='game',isDone:s.screen==='done',isModes:s.screen==='modes',
     scopeName:s.today&&s.scope!=='set'?DAYS.find(d=>d.key===s.today).title:s.scope==='set'?set.name:(s.sel.length===this.secList().length?(s.scope==='all'?'전체 시장':m.label+' 전체'):s.sel.length===1?s.sel[0]:s.sel.length+'개 섹터'),
     scopeSub:s.today&&s.scope!=='set'?DAYS.find(d=>d.key===s.today).picks.map(p=>p.n).join(' · ')+' · '+cs.length+'종목':(s.scope==='all'?'국장 · 미장':m.label)+' · '+s.sel.length+'개 섹터 · '+cs.length+'종목',
@@ -532,7 +534,7 @@ renderVals(){
     allSub:'국장 · 미장 '+UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.map(x=>x.cards))))).length+'종목 한 번에',
     marketAllSub:'모든 섹터 '+UNIQ([].concat(...m.sets.map(x=>x.cards))).length+'종목 한 번에',marketBg:'background:'+BG[m.id],
     toBack:()=>{if(s.rv){this.setState({screen:'done',mode:s.rvFrom,rv:false,dragX:0,dragY:0,anim:false});return;}this.leave(s.scope==='set'?'set':'modes');},
-    cardSector:SEC[c[0]]?(s.scope==='all'?SEC[c[0]].market+' · ':'')+SEC[c[0]].sector:'',
+    cardSector:SEC[c[0]]?(s.scope==='all'?SEC[c[0]].market+' · ':'')+WM(c[0])+SEC[c[0]].sector:'',
     cardStyle:'transform:translateX('+s.dragX+'px);transition:'+(s.anim?'transform 0.25s ease-out':'none'),
     coverStyle:'transform:translateY('+s.dragY+'px);transition:'+(s.anim?'transform 0.22s ease-out':'none'),
     mDown:e=>{this.d={x0:e.clientX,y0:e.clientY,axis:null,id:e.pointerId,el:e.currentTarget};},
