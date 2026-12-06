@@ -142,7 +142,7 @@ input:focus{outline:none}
 </div>
 <div style="flex:1;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-<div style="background:#fff;border-radius:12px;padding:16px;font-size:16px;font-weight:600">{{c.name}}</div>
+<div style="background:#fff;border-radius:12px;padding:16px;display:flex;align-items:baseline;gap:8px"><span style="font-size:16px;font-weight:600">{{c.name}}</span><span style="font-size:12px;color:#6B7280">{{c.mk}}</span><span style="flex:1"></span><sc-if value="{{c.hasR}}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;font-weight:700;{{c.rs}}">{{c.r}}</span></sc-if></div>
 </sc-for>
 </div>
 <div style="background:#fff;border-top:1px solid #E5E7EB;padding:10px 12px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
@@ -554,7 +554,7 @@ renderVals(){
     starts:MARKETS.map(x=>{const n=UNIQ([].concat(...x.sets.map(k=>k.cards))).length;return {label:x.label,note:x.id==='kr'?MKB(UNIQ([].concat(...x.sets.map(k=>k.cards)))):'',summary:x.sets.length+'개 클래스 · '+n+'종목',bg:'background:'+BG[x.id],pick:()=>this.setState({market:x.id,screen:'home',q:'',vset:null,today:false})};}),
     sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목'+(m.id==='kr'&&MKB(x.cards)?' · '+MKB(x.cards):''),preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set',vset:null})})),
     marketLabel:s.vset?'국장':m.label,setName:set.name,cardCount:cs.length,
-    cards:cs.map(k=>({name:k[0]})),
+    cards:cs.map(k=>{const dd=s.today?DAYS.find(x=>x.key===s.today):null;const r=(dd&&dd.stocks&&dd.stocks[k[0]])||'';const v=MKT[k[0]];return {name:k[0],mk:v==='P'?'코스피':v==='Q'?'코스닥':'',hasR:!!r,r:r,rs:'color:'+(r.startsWith('+')?'#DC2626':'#2563EB')};}),
     toStart:()=>this.setState({screen:'start',vset:null,dragX:0,dragY:0,anim:false}),toDay:()=>this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}),toHome:()=>s.vset?this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}):this.leave('home'),toSet:()=>this.leave('set'),
     startMemo:()=>this.start('memo'),startSpell:()=>this.start('spell'),startTest:()=>this.start('test'),startGame:()=>this.startGame(),
     progressText:answered+' / '+total,
