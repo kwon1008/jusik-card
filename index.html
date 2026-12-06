@@ -41,7 +41,7 @@ input:focus{outline:none}
 <sc-for list="{{dayCards}}" as="d" hint-placeholder-count="2">
 <button onClick="{{d.pick}}" style="flex:1;min-height:0;border:0;border-radius:22px;padding:24px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;{{d.bg}}">
 <div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:32px;font-weight:700">{{d.title}}</span><span style="font-size:13px;opacity:0.85">{{d.badge}}</span></div>
-<span style="font-size:15px;font-weight:600;line-height:1.45">{{d.note}}</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;opacity:0.85">{{d.asof}}</span><span style="font-size:15px;font-weight:600;line-height:1.45">{{d.note}}</span></div>
 </button>
 </sc-for>
 </div>
@@ -372,12 +372,12 @@ const MARKETS = [{"id": "kr", "label": "국장", "sets": [{"id": "r1", "name": "
 const BG={kr:'#1D4ED8',us:'#111827'};
 const GAME_SEC=180;
 const DAYS=[
-{key:"y",title:"어제의 섹터",badge:"급등락 섹터",bg:"#B45309",date:"12/3(목) 국장 마감 기준 · 코스피 +3.2% 대비 가장 크게 오른 업종",picks:[
+{key:"y",asof:"2026-12-03",title:"어제의 섹터",badge:"급등락 섹터",bg:"#B45309",date:"12/3(목) 국장 마감 기준 · 코스피 +3.2% 대비 가장 크게 오른 업종",picks:[
  {n:"원전",rate:"+16.5%",why:"원전·SMR 업종 평균 +16.5% (4종목, 거래대금 3,381억원)"},
  {n:"AI·소프트웨어",rate:"+15.5%",why:"소프트웨어 업종 평균 +15.5% (14종목, 거래대금 1.9조원)"},
  {n:"통신·통신장비",rate:"+11.4%",why:"통신장비 업종 평균 +11.4% (7종목, 거래대금 3,108억원)"},
  {n:"우주항공",rate:"+10.3%",why:"우주항공 업종 평균 +10.3% (5종목, 거래대금 2,988억원)"}]},
-{key:"t",title:"오늘의 섹터",badge:"급등락 섹터",bg:"#0F766E",date:"12/4(금) 국장 마감 기준 · 코스피 -5.0% 대비 가장 크게 움직인 업종",picks:[
+{key:"t",asof:"2026-12-04",title:"오늘의 섹터",badge:"급등락 섹터",bg:"#0F766E",date:"12/4(금) 국장 마감 기준 · 코스피 -5.0% 대비 가장 크게 움직인 업종",picks:[
  {n:"AI·소프트웨어",rate:"+3.6%",why:"소프트웨어 업종 평균 +3.6%, 하락장에서 홀로 상승 (20종목)"},
  {n:"로봇",rate:"-10.4%",why:"AI로봇 업종 평균 -10.4% (6종목, 거래대금 6,189억원)"},
  {n:"전력기기·전선",rate:"-9.8%",why:"전력·에너지장비 업종 평균 -9.8% (11종목, 거래대금 1.2조원)"},
@@ -393,7 +393,7 @@ constructor(p){super(p);this.state={market:'kr',screen:'start',setId:null,mode:'
   phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
 loadDays(){try{fetch('today.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.days)||!j.days.length)return;const names=new Set();for(const m of MARKETS)for(const x of m.sets)names.add(x.name);
-  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,rate:p.rate||'',why:p.why||''}))})).filter(d=>d.key);
+  const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',asof:d.asof||'',picks:(d.picks||[]).filter(p=>p&&names.has(p.n)).map(p=>({n:p.n,rate:p.rate||'',why:p.why||''}))})).filter(d=>d.key);
   if(days.length){DAYS.length=0;days.forEach(d=>DAYS.push(d));this.forceUpdate();}}).catch(()=>{});}catch(_){}}
 wrongList(){const s=this.state;if(s.mode==='spell')return Object.keys(s.wrong).map(Number);if(s.mode==='game'&&s.g)return Object.keys(s.g.wrong||{}).map(Number);return [];}
 review(){const l=this.wrongList();if(!l.length)return;this.stopTimer();
@@ -518,7 +518,7 @@ renderVals(){
     modesBack:()=>this.leave(s.scope==='set'?'set':s.today?'day':'secs'),
     openAll:()=>this.setState({scope:'all',screen:'secs',sel:[],today:false,vset:null}),
     openMarketAll:()=>this.setState({scope:'market',screen:'secs',sel:[],today:false,vset:null}),
-    dayCards:DAYS.map(d=>({title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.length?d.picks.map(p=>p.n).join(' · '):'장 마감 후에 업데이트돼요',
+    dayCards:DAYS.map(d=>({asof:(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.asof||'');if(!m)return '';const w='일월화수목금토'[new Date(+m[1],+m[2]-1,+m[3]).getDay()];return m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일('+w+') 기준'})(),title:d.title,badge:d.badge,bg:'background:'+d.bg,note:d.picks.length?d.picks.map(p=>p.n).join(' · '):'장 마감 후에 업데이트돼요',
       pick:()=>this.setState({screen:'day',today:d.key,scope:'set',vset:null,q:''})})),
     isDay:s.screen==='day',
     ...(()=>{const d=DAYS.find(x=>x.key===s.today)||DAYS[0];
