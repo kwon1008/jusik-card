@@ -138,11 +138,12 @@ input:focus{outline:none}
 <sc-if value="{{isSet}}" hint-placeholder-val="{{ false }}">
 <div style="padding:16px 12px 8px;display:flex;align-items:center;gap:4px">
 <button onClick="{{toHome}}" aria-label="뒤로" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6B7280">{{marketLabel}} · 카드 {{cardCount}}장</span><span style="font-size:20px;font-weight:700">{{setName}}</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-size:12px;color:#6B7280">{{marketLabel}} · 카드 {{cardCount}}장{{chapInfo}}</span><span style="font-size:20px;font-weight:700">{{setName}}</span></div>
 </div>
 <div style="flex:1;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
-<div style="background:#fff;border-radius:12px;padding:16px;display:flex;align-items:baseline;gap:8px"><span style="font-size:16px;font-weight:600">{{c.name}}</span><sc-if value="{{c.star}}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#F59E0B">★</span></sc-if><span style="font-size:12px;color:#6B7280">{{c.mk}}</span><sc-if value="{{c.hasR}}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:15px;font-weight:600;{{c.rs}}">{{c.r}}</span></sc-if></div>
+<sc-if value="{{c.isHead}}" hint-placeholder-val="{{ false }}"><button onClick="{{c.pickCh}}" style="border:0;border-radius:10px;padding:10px 14px;margin-top:8px;display:flex;align-items:baseline;gap:8px;text-align:left;{{c.hs}}"><span style="font-size:15px;font-weight:700">{{c.title}}</span><span style="font-size:12px;opacity:0.85">{{c.sub}}</span></button></sc-if>
+<sc-if value="{{c.isRow}}" hint-placeholder-val="{{ false }}"><div onClick="{{c.open}}" style="background:#fff;border-radius:12px;padding:16px;display:flex;align-items:baseline;gap:8px;cursor:pointer"><span style="font-size:16px;font-weight:600">{{c.name}}</span><sc-if value="{{c.star}}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#F59E0B">★</span></sc-if><span style="font-size:12px;color:#6B7280">{{c.mk}}</span><sc-if value="{{c.hasR}}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:15px;font-weight:600;{{c.rs}}">{{c.r}}</span></sc-if></div></sc-if>
 </sc-for>
 </div>
 <div style="background:#fff;border-top:1px solid #E5E7EB;padding:10px 12px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
@@ -312,6 +313,17 @@ input:focus{outline:none}
 </div>
 </sc-if>
 
+<sc-if value="{{isNext}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;background:#212329;color:#fff;padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+<div style="font-size:14px;color:#A7E08B">{{nextSub}}</div>
+<div style="font-size:26px;font-weight:700">{{nextTitle}}</div>
+<div style="display:flex;flex-direction:column;gap:12px;width:100%;margin-top:28px">
+<button onClick="{{nextYes}}" style="width:100%;height:58px;border:0;border-radius:14px;background:#3B8526;font-size:17px;font-weight:600;color:#fff">예</button>
+<button onClick="{{nextNo}}" style="width:100%;height:58px;border:1px solid #6B7280;border-radius:14px;background:transparent;font-size:17px;font-weight:600;color:#fff">아니요</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;background:#3A3D46;color:#fff;padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
 <div style="font-size:15px;font-weight:600;color:#A7E08B">{{scopeName}} · {{modeName}} 완료</div>
@@ -384,6 +396,7 @@ const DAYS=[{"key": "y", "title": "어제의 섹터", "badge": "급등락 섹터
 const LEAD=new Set(["F&F", "HD건설기계", "HD한국조선해양", "HD현대중공업", "HMM", "KT", "LG디스플레이", "LG에너지솔루션", "LG전자", "LG화학", "LS ELECTRIC", "LX인터내셔널", "NAVER", "OCI홀딩스", "POSCO홀딩스", "S-Oil", "SFA반도체", "SK이노베이션", "SK텔레콤", "SK하이닉스", "강원랜드", "고려아연", "기아", "넷마블", "대한항공", "더존비즈온", "두산", "두산밥캣", "두산에너빌리티", "드림시큐리티", "레인보우로보틱스", "로보티즈", "루닛", "삼성E&A", "삼성SDI", "삼성바이오로직스", "삼성전기", "삼성전자", "셀트리온", "신세계", "쎄트렉아이", "씨아이에스", "씨젠", "아모레퍼시픽", "안랩", "에스에프에이", "에스엠", "에이피알", "영원무역", "이수페타시스", "인텔리안테크", "제주항공", "주성엔지니어링", "카카오", "크래프톤", "파마리서치", "포스코인터내셔널", "피엔티", "하나마이크론", "하이브", "한국전력", "한글과컴퓨터", "한미반도체", "한화솔루션", "한화시스템", "한화에어로스페이스", "현대건설", "현대글로비스", "현대차", "효성중공업", "휴젤"]);
 const SETC={};for(const m of MARKETS)for(const x of m.sets){if(m.id==='kr')SETC[x.name]=new Set(x.cards.map(c=>c[0]));}
 const LEADS={"kr|반도체": ["삼성전자", "SK하이닉스"], "kr|반도체 장비": ["한미반도체", "주성엔지니어링"], "kr|반도체 소재·부품": ["두산", "이수페타시스"], "kr|팹리스·후공정": ["하나마이크론", "SFA반도체"], "kr|2차전지": ["LG에너지솔루션", "삼성SDI"], "kr|2차전지 장비·재활용": ["피엔티", "씨아이에스"], "kr|자동차": ["현대차", "기아"], "kr|디스플레이": ["LG디스플레이", "에스에프에이"], "kr|전자·IT부품": ["삼성전기", "LG전자"], "kr|바이오·제약": ["삼성바이오로직스", "셀트리온"], "kr|의료기기·AI의료": ["루닛", "씨젠"], "kr|미용의료": ["파마리서치", "휴젤"], "kr|화장품": ["에이피알", "아모레퍼시픽"], "kr|방산": ["한화에어로스페이스", "한화시스템"], "kr|우주항공": ["쎄트렉아이", "인텔리안테크"], "kr|조선": ["HD현대중공업", "HD한국조선해양"], "kr|로봇": ["레인보우로보틱스", "로보티즈"], "kr|기계": ["두산밥캣", "HD건설기계"], "kr|전력기기·전선": ["LS ELECTRIC", "효성중공업"], "kr|원전": ["두산에너빌리티", "한국전력"], "kr|수소·신재생": ["한화솔루션", "OCI홀딩스"], "kr|인터넷·IT서비스": ["NAVER", "카카오"], "kr|AI·소프트웨어": ["더존비즈온", "한글과컴퓨터"], "kr|보안": ["안랩", "드림시큐리티"], "kr|통신·통신장비": ["SK텔레콤", "KT"], "kr|게임": ["크래프톤", "넷마블"], "kr|엔터·미디어": ["하이브", "에스엠"], "kr|정유·가스": ["SK이노베이션", "S-Oil"], "kr|화학": ["LG화학", "한화솔루션"], "kr|철강·금속": ["POSCO홀딩스", "고려아연"], "kr|상사·자원": ["포스코인터내셔널", "LX인터내셔널"], "kr|의류·패션": ["영원무역", "F&F"], "kr|여행·카지노·면세": ["강원랜드", "신세계"], "kr|항공": ["대한항공", "제주항공"], "kr|해운·물류": ["HMM", "현대글로비스"], "kr|건설·건자재": ["삼성E&A", "현대건설"], "us|반도체": ["엔비디아", "브로드컴"], "us|반도체 장비": ["ASML", "어플라이드머티어리얼즈"], "us|AI 인프라·서버": ["오라클", "델테크놀로지스"], "us|빅테크": ["애플", "마이크로소프트"], "us|AI·소프트웨어": ["팔란티어", "세일즈포스"], "us|보안": ["팔로알토네트웍스", "크라우드스트라이크"], "us|2차전지·전기차": ["테슬라", "리비안"], "us|자동차": ["GM", "포드"], "us|전력기기·전력망": ["GE버노바", "이튼"], "us|원전": ["컨스텔레이션에너지", "카메코"], "us|수소·신재생": ["넥스트에라에너지", "퍼스트솔라"], "us|바이오·제약": ["일라이릴리", "존슨앤드존슨"], "us|의료기기·AI의료": ["인튜이티브서지컬", "덱스컴"], "us|방산": ["RTX", "록히드마틴"], "us|우주항공": ["보잉", "로켓랩"], "us|로봇": ["테슬라", "인튜이티브서지컬"], "us|양자컴퓨터": ["아이온큐", "리게티컴퓨팅"]};
+const RANK={"삼성전자": 0, "SK하이닉스": 1, "SK스퀘어": 2, "LG에너지솔루션": 3, "삼성전기": 4, "삼성바이오로직스": 5, "현대차": 6, "셀트리온": 7, "기아": 8, "삼성SDI": 9, "한화에어로스페이스": 10, "현대모비스": 11, "두산에너빌리티": 12, "HD현대중공업": 13, "NAVER": 14, "LG전자": 15, "HMM": 16, "LS ELECTRIC": 17, "POSCO홀딩스": 18, "고려아연": 19, "효성중공업": 20, "HD현대일렉트릭": 21, "LG화학": 22, "HD한국조선해양": 23, "한국전력": 24, "SK이노베이션": 25, "현대글로비스": 26, "포스코퓨처엠": 27, "한미반도체": 28, "한화오션": 29, "SK텔레콤": 30, "삼성중공업": 31, "카카오": 32, "삼성E&A": 33, "한화시스템": 34, "알테오젠": 35, "S-Oil": 36, "KT": 37, "대한항공": 38, "에이피알": 39, "에코프로비엠": 40, "한국항공우주": 41, "레인보우로보틱스": 42, "에코프로": 43, "포스코인터내셔널": 44, "삼성에피스홀딩스": 45, "크래프톤": 46, "LG씨엔에스": 47, "두산": 48, "현대건설": 49, "HD현대마린솔루션": 50, "아모레퍼시픽": 51, "한국타이어앤테크놀로지": 52, "가온전선": 53, "하이브": 54, "코웨이": 55, "현대로템": 56, "LG이노텍": 57, "LS": 58, "SK바이오팜": 59, "주성엔지니어링": 60, "LG유플러스": 61, "한미약품": 62, "유한양행": 63, "이수페타시스": 64, "한화솔루션": 65, "대우건설": 66, "두산밥캣": 67, "삼천당제약": 68, "대덕전자": 69, "현대제철": 70, "로보티즈": 71, "심텍": 72, "대한전선": 73, "에스원": 74, "산일전기": 75, "리노공업": 76, "KCC": 77, "포스코DX": 78, "HD건설기계": 79, "두산로보틱스": 80, "코스맥스": 81, "LG생활건강": 82, "한온시스템": 83, "HLB": 84, "SKC": 85, "이오테크닉스": 86, "한올바이오파마": 87, "LG디스플레이": 88, "원익IPS": 89, "한국가스공사": 90, "OCI홀딩스": 91, "HPSP": 92, "DB하이텍": 93, "엘앤에프": 94, "영원무역": 95, "보로노이": 96, "한국콜마": 97, "팬오션": 98, "SK바이오사이언스": 99, "강원랜드": 100, "일진전기": 101, "한전기술": 102, "피에스케이홀딩스": 103, "GS건설": 104, "에이비엘바이오": 105, "이수스페셜티케미컬": 106, "넷마블": 107, "파마리서치": 108, "휴젤": 109, "현대엘리베이터": 110, "신세계": 111, "올릭스": 112, "F&F": 113, "원익홀딩스": 114, "ISC": 115, "리가켐바이오": 116, "롯데에너지머티리얼즈": 117, "대한광통신": 118, "피에스케이": 119, "한화비전": 120, "한화엔진": 121, "에스피지": 122, "에코프로머티": 123, "안랩": 124, "롯데케미칼": 125, "한솔케미칼": 126, "에스엘": 127, "펄어비스": 128, "NHN": 129, "에스엠": 130, "SK가스": 131, "제일기획": 132, "메지온": 133, "티씨케이": 134, "두산퓨얼셀": 135, "솔브레인": 136, "실리콘투": 137, "DL이앤씨": 138, "서진시스템": 139, "씨에스윈드": 140, "케이씨텍": 141, "HL만도": 142, "동진쎄미켐": 143, "제주반도체": 144, "셀트리온제약": 145, "RFHIC": 146, "티에스이": 147, "코리아써키트": 148, "유진테크": 149, "현대백화점": 150, "디앤디파마텍": 151, "에스티팜": 152, "테스": 153, "시프트업": 154, "CJ대한통운": 155, "JYP Ent.": 156, "달바글로벌": 157, "펩트론": 158, "한전KPS": 159, "대주전자재료": 160, "고영": 161, "하나마이크론": 162, "우리기술": 163, "풍산": 164, "대한조선": 165, "금호타이어": 166, "녹십자": 167, "클래시스": 168, "호텔신라": 169, "현대위아": 170, "LX인터내셔널": 171, "카카오게임즈": 172, "네이처셀": 173, "SFA반도체": 174, "엘앤씨바이오": 175, "HD현대마린엔진": 176, "LS마린솔루션": 177, "두산테스나": 178, "파크시스템스": 179, "씨젠": 180, "더블유게임즈": 181, "테크윙": 182, "코스메카코리아": 183, "LS에코에너지": 184, "한일시멘트": 185, "코스모신소재": 186, "동국제약": 187, "오스코텍": 188, "SK네트웍스": 189, "루닛": 190, "비에이치아이": 191, "효성티앤씨": 192, "HK이노엔": 193, "대웅제약": 194, "코오롱인더": 195, "SK이터닉스": 196, "CJ ENM": 197, "HJ중공업": 198, "티엘비": 199, "후성": 200, "삼화콘덴서": 201, "제이앤티씨": 202, "SK아이이테크놀로지": 203, "HD현대에너지솔루션": 204, "펌텍코리아": 205, "휴림로봇": 206, "케이엠더블유": 207, "쎄트렉아이": 208, "파라다이스": 209, "CJ CGV": 210, "대원전선": 211, "와이지엔터테인먼트": 212, "종근당": 213, "코오롱티슈진": 214, "나노신소재": 215, "케이아이엔엑스": 216, "스튜디오드래곤": 217, "에스디바이오센서": 218, "레이크머티리얼즈": 219, "롯데정밀화학": 220, "에이치브이엠": 221, "알지노믹스": 222, "하나머티리얼즈": 223, "코미코": 224, "클로봇": 225, "SNT다이내믹스": 226, "보령": 227, "삼아알미늄": 228, "지역난방공사": 229, "해성디에스": 230, "디아이": 231, "SK케미칼": 232, "비나텍": 233, "선익시스템": 234, "유일로보틱스": 235, "엑시콘": 236, "차바이오텍": 237, "에스앤에스텍": 238, "하이젠알앤엠": 239, "한샘": 240, "제주항공": 241, "LS머트리얼즈": 242, "LF": 243, "이노션": 244, "롯데관광개발": 245, "원익QnC": 246, "대한해운": 247, "한국카본": 248, "인텔리안테크": 249, "이엔에프테크놀로지": 250, "가비아": 251, "지아이이노베이션": 252, "세방전지": 253, "로보스타": 254, "SNT모티브": 255, "제룡전기": 256, "피엔티": 257, "동원시스템즈": 258, "프로텍": 259, "미코": 260, "STX엔진": 261, "SK오션플랜트": 262, "지니언스": 263, "인텍플러스": 264, "필옵틱스": 265, "태광": 266, "인바디": 267, "JW중외제약": 268, "삼천리": 269, "성광벤드": 270, "쏠리드": 271, "대한유화": 272, "메디톡스": 273, "영풍": 274, "비에이치": 275, "네오셈": 276, "넥센타이어": 277, "위메이드": 278, "SNT에너지": 279, "OCI": 280, "넥슨게임즈": 281, "디어유": 282, "한국단자": 283, "포스코엠텍": 284, "솔루엠": 285, "지엔씨에너지": 286, "동국제강": 287, "덕산네오룩스": 288, "티앤엘": 289, "하나투어": 290, "솔루스첨단소재": 291, "애경케미칼": 292, "TKG휴켐스": 293, "에이프릴바이오": 294, "KG스틸": 295, "고려제강": 296, "신풍제약": 297, "앱클론": 298, "PI첨단소재": 299, "성우하이텍": 300, "GKL": 301, "KG모빌리티": 302, "일동제약": 303, "뉴로메카": 304, "진에어": 305, "월덱스": 306, "아이에스동서": 307, "네패스": 308, "부광약품": 309, "브이티": 310, "가온칩스": 311, "SOOP": 312, "한섬": 313, "메디포스트": 314, "동운아나텍": 315, "아이쓰리시스템": 316, "아이센스": 317, "웹젠": 318, "세진중공업": 319, "자화전자": 320, "일진하이솔루스": 321, "동성화인텍": 322, "하이록코리아": 323, "덴티움": 324, "덕산하이메탈": 325, "컴투스": 326, "현대힘스": 327, "오름테라퓨틱": 328, "KCC글라스": 329, "네오위즈": 330, "명신산업": 331, "천보": 332, "신세계인터내셔날": 333, "동아에스티": 334, "엠앤씨솔루션": 335, "드림시큐리티": 336, "제우스": 337, "원텍": 338, "한진": 339, "세아제강": 340, "티로보틱스": 341, "에어부산": 342, "인화정공": 343, "엔젤로보틱스": 344, "에스티아이": 345, "인벤티지랩": 346, "한전산업": 347, "오이솔루션": 348, "한세실업": 349, "현대코퍼레이션": 350, "성일하이텍": 351, "에스비비테크": 352, "이녹스첨단소재": 353, "롯데이노베이트": 354, "TYM": 355, "애경산업": 356, "씨앤씨인터내셔널": 357, "바이넥스": 358, "라온시큐어": 359, "마녀공장": 360, "엠씨넥스": 361, "유니셈": 362, "TCC스틸": 363, "휴메딕스": 364, "계룡건설": 365, "신라젠": 366, "바텍": 367, "넥스틴": 368, "동화기업": 369, "마이크로컨텍솔": 370, "포스코스틸리온": 371, "에스바이오메딕스": 372, "송원산업": 373, "SBS": 374, "유니슨": 375, "KSS해운": 376, "칩스앤미디어": 377, "피에이치에이": 378, "셀바스AI": 379, "비츠로테크": 380, "저스템": 381, "화신": 382, "AP시스템": 383, "보성파워텍": 384, "아톤": 385, "더블유씨피": 386, "LX하우시스": 387, "대명에너지": 388, "상아프론테크": 389, "퍼스텍": 390, "코오롱글로벌": 391, "바이오플러스": 392, "솔트룩스": 393, "코난테크놀로지": 394, "클리오": 395, "아스트": 396, "휴온스": 397, "우진": 398, "바이오니아": 399, "모두투어": 400, "덕산테코피아": 401, "케이프": 402, "파트론": 403, "이노스페이스": 404, "오픈엣지테크놀로지": 405, "삼익THK": 406, "와이솔": 407, "대양전기공업": 408, "셀비온": 409, "에스오에스랩": 410, "신흥에스이씨": 411, "에이직랜드": 412, "컨텍": 413, "잉글우드랩": 414, "현대비앤지스틸": 415, "에브리봇": 416, "오리엔탈정공": 417, "폴라리스오피스": 418, "와이씨켐": 419, "SAMG엔터": 420};
 const MKN=n=>MKT[n]==='P'?'코스피':MKT[n]==='Q'?'코스닥':'';
 const WM=n=>SEC[n]&&SEC[n].market==='국장'&&MKN(n)?MKN(n)+' · ':'';
 const SEC={};for(const m of MARKETS)for(const x of m.sets)for(const c of x.cards){if(SEC[c[0]])SEC[c[0]].sector+=' · '+x.name;else SEC[c[0]]={sector:x.name,market:m.label};}
@@ -395,7 +408,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function first(c){return c[3]||c[1].split('\n')[0];}
 class Component extends DCLogic {
 constructor(p){super(p);this.state={market:'kr',screen:'start',setId:null,mode:'memo',queue:[],pos:0,round:1,done:{},cover:true,next:[],stars:{},typed:'',fb:null,hint:false,wrong:{},
-  phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
+  phase:'name',opts:[],picked:null,twrong:[],g:null,scope:'set',dragX:0,dragY:0,anim:false,q:'',detail:null,sel:[],today:false,vset:null,rv:false,rvFrom:null,ch:0};this.d=null;this.p0=null;this.timer=null;this.loadDays();}
 loadDays(){try{fetch('today.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.days)||!j.days.length)return;const names=new Set();for(const m of MARKETS)for(const x of m.sets)names.add(x.name);
   const days=j.days.map(d=>({key:String(d.key||''),title:d.title||'',badge:d.badge||'',bg:d.bg||'#374151',date:d.date||'',asof:d.asof||'',stocks:(d.stocks&&typeof d.stocks==='object')?d.stocks:{},picks:(d.picks||[]).filter(p=>p&&(names.has(p.n)||Array.isArray(p.members))).map(p=>({n:p.n,theme:!!p.theme,members:Array.isArray(p.members)?p.members:null,rate:p.rate||'',why:p.why||'',reason:p.reason||(((DAYS.find(x=>x.key===String(d.key))||{}).picks||[]).find(q=>q.n===p.n)||{}).reason||''}))})).filter(d=>d.key);
@@ -415,15 +428,20 @@ scopeCards(){const sc=this.state.scope,m=this.mk();
   const ok=x=>(this.state.sel||[]).indexOf(x.name)>=0;
   if(sc==='all')return UNIQ([].concat(...MARKETS.map(k=>[].concat(...k.sets.filter(ok).map(x=>x.cards)))));
   if(sc==='market')return UNIQ([].concat(...m.sets.filter(ok).map(x=>x.cards)));
-  if(this.state.vset)return this.vcards(this.state.vset);
-  return (m.sets.find(x=>x.id===this.state.setId)||m.sets[0]).cards;}
+  if(this.state.vset)return this.ordCards(this.vcards(this.state.vset),'kr|'+this.state.vset);
+  const st=m.sets.find(x=>x.id===this.state.setId)||m.sets[0];return this.ordCards(st.cards,m.id+'|'+st.name);}
+ordCards(cs,key){const L=LEADS[key]||[];return cs.map((c,i)=>({c,i})).sort((a,b)=>{const sa=L.includes(a.c[0])?0:1,sb=L.includes(b.c[0])?0:1;if(sa!==sb)return sa-sb;const ra=RANK[a.c[0]]!=null?RANK[a.c[0]]:1e6+a.i,rb=RANK[b.c[0]]!=null?RANK[b.c[0]]:1e6+b.i;return ra-rb;}).map(x=>x.c);}
+chapIdx(ch){const n=this.scopeCards().length;const all=[];for(let i=0;i<n;i++)all.push(i);if(this.state.scope!=='set'||n<=10)return all;const c=ch==null?this.state.ch:ch;return all.slice(c*10,c*10+10);}
+hasNext(){const n=this.scopeCards().length;return this.state.scope==='set'&&n>(this.state.ch+1)*10;}
+finishRound(mode){const s=this.state;if(!s.rv&&(mode==='memo'||mode==='spell')&&this.hasNext()){this.setState({screen:'nextch'});return true;}return false;}
+openCard(i){const cs=this.scopeCards();const ch=cs.length>10?Math.floor(i/10):0;const idx=this.chapIdx(ch);const p=idx.indexOf(i);this.start('memo',idx.slice(p).concat(idx.slice(0,p)),ch);}
 secList(){const ms=this.state.scope==='all'?MARKETS:[this.mk()];const out=[];
   for(const k of ms)for(const x of k.sets){let o=out.find(y=>y.name===x.name);if(!o){o={name:x.name,cards:[]};out.push(o);}o.cards=o.cards.concat(x.cards);}
   return out.map(o=>({name:o.name,n:UNIQ(o.cards).length}));}
 pool(){return UNIQ(this.state.scope==='all'?[].concat(...MARKETS.map(k=>[].concat(...k.sets.map(x=>x.cards)))):[].concat(...this.mk().sets.map(x=>x.cards)));}
 leave(screen){this.stopTimer();this.setState({screen,dragX:0,dragY:0,anim:false});}
-start(mode,only){const q=shuffle(only||this.scopeCards().map((c,i)=>i));
-  this.setState({dragX:0,dragY:0,anim:false,screen:'study',mode,rv:false,queue:q,pos:0,round:1,done:{},covers:{},next:[],typed:'',fb:null,hint:false,wrong:{}});
+start(mode,only,chp){const cc=chp==null?this.state.ch:chp;const q=only||shuffle(this.chapIdx(cc));
+  this.setState({ch:cc,dragX:0,dragY:0,anim:false,screen:'study',mode,rv:false,queue:q,pos:0,round:1,done:{},covers:{},next:[],typed:'',fb:null,hint:false,wrong:{}});
   this.stopTimer();
   if(mode==='test'){this.loadQ(q,0,1,[]);this.timer=setInterval(()=>this.tick(),200);}}
 tick(){const s=this.state;if(s.screen!=='study'||s.mode!=='test'){this.stopTimer();return;}
@@ -434,8 +452,8 @@ tick(){const s=this.state;if(s.screen!=='study'||s.mode!=='test'){this.stopTimer
 setCover(v){const c=Object.assign({},this.state.covers||{});c[this.state.pos]=v;this.setState({covers:c});}
 back(){const s=this.state;if(s.mode==='memo'&&s.pos>0)this.setState({pos:s.pos-1});}
 advance(){const s=this.state;const i=s.queue[s.pos];
-  if(s.mode==='memo'){if(s.pos+1<s.queue.length)this.setState({pos:s.pos+1});else if(s.rv)this.setState({screen:'done',mode:s.rvFrom,rv:false});else this.setState({screen:'again'});return;}
-  if(s.pos+1<s.queue.length)this.setState({pos:s.pos+1,typed:'',fb:null,hint:false});else this.setState({screen:'done'});}
+  if(s.mode==='memo'){if(s.pos+1<s.queue.length)this.setState({pos:s.pos+1});else if(s.rv)this.setState({screen:'done',mode:s.rvFrom,rv:false});else if(!this.finishRound('memo'))this.setState({screen:'again'});return;}
+  if(s.pos+1<s.queue.length)this.setState({pos:s.pos+1,typed:'',fb:null,hint:false});else if(!this.finishRound(s.mode))this.setState({screen:'done'});}
 /* ---- test ---- */
 loadQ(queue,pos,round,twrong){const cs=this.scopeCards(),i=queue[pos],c=cs[i];
   const pool=this.pool().filter(k=>k[0]!==c[0]);
@@ -447,10 +465,10 @@ nextQ(){const s=this.state;
   this.stopTimer();this.setState({screen:'done'});}
 /* ---- game ---- */
 draw(g,exclude){const cs=this.scopeCards();
-  if(!g.bag.length)g.bag=shuffle(cs.map((c,i)=>i).filter(i=>exclude.indexOf(i)<0));
+  if(!g.bag.length)g.bag=shuffle(this.chapIdx().filter(i=>exclude.indexOf(i)<0));
   return g.bag.length?g.bag.pop():null;}
 runMode(k){if(k==='game')this.startGame();else this.start(k);}
-startGame(){const n=this.scopeCards().length,rows=Math.min(4,n);
+startGame(){const n=this.chapIdx().length,rows=Math.min(4,n);
   const g={rows,bag:[],left:[],right:[],wrong:{},selL:null,selR:null,score:0,end:Date.now()+GAME_SEC*1000,flash:null,fade:null};
   for(let r=0;r<rows;r++)g.left.push(this.draw(g,g.left));
   g.right=shuffle(g.left.slice());
@@ -482,7 +500,7 @@ search(){const q=norm(this.state.q);if(!q)return [];const out=[];
   return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
 renderVals(){
   const s=this.state,m=this.mk(),set=this.cur(),cs=this.scopeCards(),i=s.queue[s.pos],c=cs[i]||cs[0]||['','',[],''];
-  const total=s.mode==='spell'||s.mode==='test'?(s.queue.length||cs.length):cs.length,ndone=Object.keys(s.done).length;
+  const total=s.queue.length||cs.length,ndone=Object.keys(s.done).length;
   const answered=s.mode==='spell'?s.pos+(s.fb==='ok'?1:0):s.mode==='test'?s.pos+(s.picked!=null?1:0):s.pos+1;
   const ok=v=>[c[0]].concat(c[2]).some(a=>norm(a)===norm(v));
   const g=s.g;let cells=[],timeText='03:00',gScore=0,gridRows='';
@@ -527,7 +545,7 @@ renderVals(){
       pick:()=>this.setState({screen:'day',today:d.key,scope:'set',vset:null,q:''})})),
     isDay:s.screen==='day',
     ...(()=>{const d=DAYS.find(x=>x.key===s.today)||DAYS[0];
-      const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);const rt=String(p.rate||'').trim();return {name:p.n,rate:rt,hasRate:!!rt,rateStyle:'color:'+(rt.startsWith('+')?'#DC2626':rt.startsWith('-')?'#2563EB':'#6B7280'),count:(p.theme?'테마 · ':'')+cs2.length+'종목'+(MKB(cs2)?' · '+MKB(cs2):''),preview:cs2.map(k=>k[0]).join(' · '),pv:(()=>{const stk=d.stocks||{};const hs=cs2.filter(k=>stk[k[0]]);const rs=cs2.filter(k=>!stk[k[0]]);return hs.concat(rs).map(k=>{const r=stk[k[0]]||'';return {t:k[0],r:r,hasR:!!r,rs:'color:'+(r.startsWith('+')?'#DC2626':'#2563EB')};});})(),open:()=>this.setState({screen:'set',scope:'set',vset:p.n})};});
+      const rows=d.picks.map(p=>{const cs2=this.vcards(p.n);const rt=String(p.rate||'').trim();return {name:p.n,rate:rt,hasRate:!!rt,rateStyle:'color:'+(rt.startsWith('+')?'#DC2626':rt.startsWith('-')?'#2563EB':'#6B7280'),count:(p.theme?'테마 · ':'')+cs2.length+'종목'+(MKB(cs2)?' · '+MKB(cs2):''),preview:cs2.map(k=>k[0]).join(' · '),pv:(()=>{const stk=d.stocks||{};const hs=cs2.filter(k=>stk[k[0]]);const rs=cs2.filter(k=>!stk[k[0]]);return hs.concat(rs).map(k=>{const r=stk[k[0]]||'';return {t:k[0],r:r,hasR:!!r,rs:'color:'+(r.startsWith('+')?'#DC2626':'#2563EB')};});})(),open:()=>this.setState({screen:'set',scope:'set',vset:p.n,ch:0})};});
       const all=UNIQ([].concat(...d.picks.map(p=>this.vcards(p.n)))).length;
       return {dayEmpty:!d.picks.length,hasDayRows:d.picks.length>0,dayTitle:d.title,dayDate:d.date,dayRows:rows,dayAllSub:'고른 섹터 '+all+'종목 한 번에',dayBg:'background:'+d.bg,
         openDayAll:()=>this.setState({scope:'market',market:'kr',screen:'modes',sel:d.picks.map(p=>p.n),today:d.key,vset:null})};})(),
@@ -555,9 +573,16 @@ renderVals(){
         else this.setState({dragY:0,anim:true});}},isAgain:s.screen==='again',againYes:()=>this.start('memo'),againNo:()=>this.leave(s.scope==='all'?'start':'home'),
     isMemo:s.mode==='memo',isSpell:s.mode==='spell',isTest:s.mode==='test',
     starts:MARKETS.map(x=>{const n=UNIQ([].concat(...x.sets.map(k=>k.cards))).length;return {label:x.label,note:x.id==='kr'?MKB(UNIQ([].concat(...x.sets.map(k=>k.cards)))):'',summary:x.sets.length+'개 클래스 · '+n+'종목',bg:'background:'+BG[x.id],pick:()=>this.setState({market:x.id,screen:'home',q:'',vset:null,today:false})};}),
-    sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목'+(m.id==='kr'&&MKB(x.cards)?' · '+MKB(x.cards):''),preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set',vset:null})})),
+    sets:m.sets.map(x=>({name:x.name,count:x.cards.length+'종목'+(m.id==='kr'&&MKB(x.cards)?' · '+MKB(x.cards):''),preview:x.cards.map(k=>k[0]).join(' · '),open:()=>this.setState({screen:'set',setId:x.id,scope:'set',vset:null,ch:0})})),
     marketLabel:s.vset?'국장':m.label,setName:set.name,cardCount:cs.length,
-    cards:cs.map(k=>{const dd=s.today?DAYS.find(x=>x.key===s.today):null;const r=(dd&&dd.stocks&&dd.stocks[k[0]])||'';const v=MKT[k[0]];return {name:k[0],star:(LEADS[(s.vset?'kr':m.id)+'|'+(s.vset||set.name)]||[]).includes(k[0]),mk:v==='P'?'코스피':v==='Q'?'코스닥':'',hasR:!!r,r:r,rs:'color:'+(r.startsWith('+')?'#DC2626':'#2563EB')};}).map((c,i)=>({c,i,v:c.hasR?parseFloat(c.r):-1e9})).sort((a,b)=>s.today?((b.c.star-a.c.star)||(b.v-a.v)||(a.i-b.i)):0).map(x=>x.c),
+    cards:(()=>{const dd=s.today?DAYS.find(x=>x.key===s.today):null;const key=(s.vset?'kr':m.id)+'|'+(s.vset||set.name);const ch=cs.length>10;const out=[];
+      cs.forEach((k,i)=>{if(ch&&i%10===0){const n=Math.floor(i/10),on=n===s.ch;out.push({isHead:true,isRow:false,title:'챕터 '+(n+1),sub:(i+1)+'~'+Math.min(cs.length,i+10)+'번째 · 시총 순'+(n===0?' · ★ 먼저':''),hs:on?'background:#1D4ED8;color:#fff':'background:#E5E7EB;color:#374151',pickCh:()=>this.setState({ch:n})});}
+        const r=(dd&&dd.stocks&&dd.stocks[k[0]])||'';const v=MKT[k[0]];
+        out.push({isHead:false,isRow:true,name:k[0],star:(LEADS[key]||[]).includes(k[0]),mk:v==='P'?'코스피':v==='Q'?'코스닥':'',hasR:!!r,r:r,rs:'color:'+(r.startsWith('+')?'#DC2626':'#2563EB'),open:()=>this.openCard(i)});});
+      return out;})(),
+    chapInfo:cs.length>10?' · 챕터 '+(s.ch+1)+'/'+Math.ceil(cs.length/10)+' 학습':'',
+    isNext:s.screen==='nextch',nextTitle:'챕터 '+(s.ch+2)+([3,6,10].indexOf(s.ch+2)>=0?'으로':'로')+' 넘어갈까요?',nextSub:'챕터 '+(s.ch+1)+' 끝 · 다음 '+Math.max(0,Math.min(10,cs.length-(s.ch+1)*10))+'종목',
+    nextYes:()=>this.start(s.mode,null,s.ch+1),nextNo:()=>this.leave('set'),
     toStart:()=>this.setState({screen:'start',vset:null,dragX:0,dragY:0,anim:false}),toDay:()=>this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}),toHome:()=>s.vset?this.setState({screen:'day',vset:null,dragX:0,dragY:0,anim:false}):this.leave('home'),toSet:()=>this.leave('set'),
     startMemo:()=>this.start('memo'),startSpell:()=>this.start('spell'),startTest:()=>this.start('test'),startGame:()=>this.startGame(),
     progressText:answered+' / '+total,
