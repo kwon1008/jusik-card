@@ -12,7 +12,7 @@ BASE = "https://www.judal.co.kr"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "ko-KR,ko;q=0.9"}
 WD = "월화수목금토일"
-TH_SEC, TH_THEME, MAX_PICKS, MIN_THEME_N = 2.0, 4.0, 5, 5
+TH_SEC, TH_THEME, MAX_PICKS, MIN_THEME_N = 2.0, 4.0, 5, 3
 
 
 def get(path, tries=3):
@@ -105,6 +105,8 @@ def main(mode):
         json.dump(d, open("today.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("morning done"); return
 
+    if NOW.hour * 60 + NOW.minute < 15 * 60 + 40:
+        print("장 마감 전: 종료(장중 값은 쓰지 않음)"); return
     today_key = NOW.strftime("%y.%m.%d")
     sectors = app_sectors()
     codes, themes_by_code = parse_list()
