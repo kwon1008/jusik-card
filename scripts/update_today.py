@@ -147,6 +147,11 @@ def main(mode):
         v = [rate[m] for m in mem if m in rate]
         if len(v) >= MIN_THEME_N:
             cands.append(dict(n=th, avg=sum(v) / len(v), mem=mem, v=v, theme=True))
+    for c in sorted(cands, key=lambda c: -abs(c["avg"]))[:30] + [c for c in cands if any(k in c["n"] for k in ("지역화폐", "로봇"))]:
+        print("CAND", "T" if c["theme"] else "S", c["n"], f"{c['avg']:+.1f}%", f"{len(c['v'])}/{len(c['mem'])}")
+    for th in tmem:
+        if "지역화폐" in th or "로봇" in th:
+            print("THEMEMEM", th, [(m, rate.get(m)) for m in tmem[th]])
     ok = [c for c in cands if abs(c["avg"]) >= (TH_THEME if c["theme"] else TH_SEC)]
     ok.sort(key=lambda c: -abs(c["avg"]))
     secs = [c for c in ok if not c["theme"]]
