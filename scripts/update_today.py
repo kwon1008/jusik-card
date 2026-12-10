@@ -46,7 +46,7 @@ def parse_list():
         if not h:
             continue
         for row in re.split(r"(?i)<tr", h):
-            m = re.search(r'/stock/code/([0-9A-Z]{6})[^"\']*["\'][^>]*>\s*([^<]+?)\s*<', row)
+            m = re.search(r'/stock/code/([0-9A-Z]{6})["\'][^>]*>\s*<b[^>]*>\s*([^<]+?)\s*</b>', row)
             if not m:
                 continue
             code, name = m.group(1), html.unescape(m.group(2)).strip()
