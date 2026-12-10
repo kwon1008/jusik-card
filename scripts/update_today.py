@@ -109,6 +109,10 @@ def main(mode):
     sectors = app_sectors()
     codes, themes_by_code = parse_list()
     print("list stocks:", len(codes), "with themes:", len(themes_by_code))
+    if len(codes) < 300:
+        h = get("/?view=stockList&type=marketCapDesc&page=1") or ""
+        i = h.find("/stock/code/")
+        print("DEBUG len", len(h), "SAMPLE:", h[max(0, i - 600):i + 1500].replace("\n", " "))
     names = sorted({n for v in sectors.values() for n in v})
     todo = {n: codes[norm(n)][0] for n in names if norm(n) in codes}
     print("app stocks:", len(names), "matched:", len(todo))
