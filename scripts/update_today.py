@@ -85,62 +85,13 @@ def fmt(x):
     return "0.0%" if s in ("+0.0%", "-0.0%") else s
 
 
-def main(mode):
-    d = json.load(open("today.json", encoding="utf-8"))
-    day = {x["key"]: x for x in d["days"]}
-    if NOW.weekday() >= 5:
-        print("주말: 종료"); return
-    stamp = NOW.strftime("%Y-%m-%d %H:%M KST")
-    md = f"{NOW.month}/{NOW.day}({WD[NOW.weekday()]})"
-
-    if mode == "morning":
-        t = day["t"]
-        if t.get("picks"):
-            day["y"].update({k: t[k] for k in ("date", "asof", "picks", "stocks")})
-            t.update({"date": f"{md} 장 마감 후 업데이트", "asof": NOW.strftime("%Y-%m-%d"),
-                      "picks": [], "stocks": {}})
-        else:
-            t.update({"date": f"{md} 장 마감 후 업데이트", "asof": NOW.strftime("%Y-%m-%d")})
-        d["updated"] = stamp
-        json.dump(d, open("today.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("morning done"); return
-
-    if NOW.hour * 60 + NOW.minute < 15 * 60 + 40:
-        print("장 마감 전: 종료(장중 값은 쓰지 않음)"); return
-    today_key = NOW.strftime("%y.%m.%d")
-    sectors = app_sectors()
-    codes, themes_by_code = parse_list()
-    print("list stocks:", len(codes), "with themes:", len(themes_by_code))
-    if len(codes) < 300:
-        h = get("/?view=stockList&type=marketCapDesc&page=1") or ""
-        i = h.find("/stock/code/")
-        print("DEBUG len", len(h), "SAMPLE:", h[max(0, i - 600):i + 1500].replace("\n", " "))
-    names = sorted({n for v in sectors.values() for n in v})
-    todo = {n: codes[norm(n)][0] for n in names if norm(n) in codes}
-    print("app stocks:", len(names), "matched:", len(todo))
-    if len(todo) < 250:
-        sys.exit("종목 목록 파싱 실패(매칭 부족): 갱신 중단")
-
-    # 휴장일 확인: 삼성전자 최신 행이 오늘이 아니면 종료
-    chk = quote_rows(codes.get(norm("삼성전자"), ("005930",))[0])
-    if not chk or today_key not in chk:
-        print("오늘 종가 행 없음(휴장일 또는 미반영): 종료"); return
-
-    def job(n):
-        r = quote_rows(todo[n])
-        return n, (r.get(today_key) if r else None)
-    with ThreadPoolExecutor(8) as ex:
-        rate = {n: v for n, v in ex.map(job, todo) if v is not None}
-    print("rates:", len(rate))
-    if len(rate) < 0.8 * len(todo):
-        sys.exit("오늘 종가 확보 종목 부족: 갱신 중단(기존 값 유지)")
-
+def pick_for(sectors, themes_by_code, todo, rate):
+    """한 거래일의 등락률 맵 -> (picks, stocks, 요약줄)"""
     cands = []
     for sn, mem in sectors.items():
         v = [rate[m] for m in mem if m in rate]
         if len(v) >= 3:
-            cands.append(dict(n=sn, avg=sum(v) / len(v), mem=mem, v=v, theme=False))
-    # 테마: 앱 종목 5개 이상
+            cands.append(dict(n=sn, avg=sum(v) / len(v), mem=mem, theme=False))
     tmem = {}
     for n, c in todo.items():
         for th in themes_by_code.get(c, []):
@@ -148,12 +99,7 @@ def main(mode):
     for th, mem in tmem.items():
         v = [rate[m] for m in mem if m in rate]
         if len(v) >= MIN_THEME_N:
-            cands.append(dict(n=th, avg=sum(v) / len(v), mem=mem, v=v, theme=True))
-    for c in sorted(cands, key=lambda c: -abs(c["avg"]))[:30] + [c for c in cands if any(k in c["n"] for k in ("지역화폐", "로봇"))]:
-        print("CAND", "T" if c["theme"] else "S", c["n"], f"{c['avg']:+.1f}%", f"{len(c['v'])}/{len(c['mem'])}")
-    for th in tmem:
-        if "지역화폐" in th or "로봇" in th:
-            print("THEMEMEM", th, [(m, rate.get(m)) for m in tmem[th]])
+            cands.append(dict(n=th, avg=sum(v) / len(v), mem=mem, theme=True))
     ok = [c for c in cands if abs(c["avg"]) >= (TH_THEME if c["theme"] else TH_SEC)]
     ok.sort(key=lambda c: -abs(c["avg"]))
     secs = [c for c in ok if not c["theme"]]
@@ -167,28 +113,84 @@ def main(mode):
         if len(picks) == MAX_PICKS:
             break
     picks.sort(key=lambda c: -c["avg"])
-
     out, stocks = [], {}
     for c in picks:
-        vv = [rate[m] for m in c["mem"] if m in rate]
-        up, dn = sum(1 for x in vv if x > 0), sum(1 for x in vv if x < 0)
-        p = {"n": c["n"], "rate": fmt(c["avg"]), "why": f"{c['n']} {len(vv)}종목 평균 {fmt(c['avg'])}"}
+        vs = sorted(((rate[m], m) for m in c["mem"] if m in rate), reverse=True)
+        up, dn = sum(1 for x, _ in vs if x > 0), sum(1 for x, _ in vs if x < 0)
+        p = {"n": c["n"], "rate": fmt(c["avg"]), "why": f"{c['n']} {len(vs)}종목 평균 {fmt(c['avg'])}"}
+        top = ", ".join(f"{m} {fmt(x)}" for x, m in vs[:2] if x > 0)
+        bot = ", ".join(f"{m} {fmt(x)}" for x, m in vs[::-1][:2] if x < 0)
+        parts = ([f"상승 상위는 {top}"] if top else []) + ([f"하락 상위는 {bot}"] if bot else [])
+        lines = [f"이 {'테마' if c['theme'] else '섹터'} {len(vs)}종목의 평균 등락률은 {fmt(c['avg'])}였어요(상승 {up} · 하락 {dn})."]
+        if parts:
+            lines.append(", ".join(parts) + "였어요.")
+        lines.append("업종 개별 원인은 확인하지 못했어요.")
+        p["reason"] = "\n".join(lines)
         if c["theme"]:
             p["theme"] = True
             p["members"] = c["mem"]
         out.append(p)
-        for m in c["mem"]:
-            if m in rate:
-                stocks[m] = fmt(rate[m])
+        for x, m in vs:
+            stocks[m] = fmt(x)
         print(p["why"], f"(상승 {up}·하락 {dn})")
-    t = day["t"]
-    t["date"] = f"{md} 국장 마감 기준 · 섹터·테마 중 평균 등락률(절댓값)이 가장 큰 {MAX_PICKS}개"
-    t["asof"] = NOW.strftime("%Y-%m-%d")
-    t["picks"], t["stocks"] = out, stocks
-    d["updated"] = stamp
+    return out, stocks
+
+
+def label(dkey, prefix_title, kospi=None):
+    yy, mm, dd = (int(x) for x in dkey.split("."))
+    dt = datetime(2000 + yy, mm, dd)
+    return f"{mm}/{dd}({WD[dt.weekday()]})", dt.strftime("%Y-%m-%d")
+
+
+def main(mode):
+    """언제 실행해도 같은 결과(멱등): 가장 최근 두 거래일(오늘=최신 마감일, 어제=그 전 거래일)을 계산해 쓴다.
+    주말·휴장일이면 직전 거래일이 '오늘'이 된다."""
+    d = json.load(open("today.json", encoding="utf-8"))
+    day = {x["key"]: x for x in d["days"]}
+    sectors = app_sectors()
+    codes, themes_by_code = parse_list()
+    print("list stocks:", len(codes), "with themes:", len(themes_by_code))
+    names = sorted({n for v in sectors.values() for n in v})
+    todo = {n: codes[norm(n)][0] for n in names if norm(n) in codes}
+    print("app stocks:", len(names), "matched:", len(todo))
+    if len(todo) < 250:
+        sys.exit("종목 목록 파싱 실패(매칭 부족): 갱신 중단")
+
+    def job(n):
+        return n, quote_rows(todo[n])
+    with ThreadPoolExecutor(8) as ex:
+        rows = {n: r for n, r in ex.map(job, todo) if r}
+    print("quote rows:", len(rows))
+    if len(rows) < 0.8 * len(todo):
+        sys.exit("종가 확보 종목 부족: 갱신 중단(기존 값 유지)")
+
+    # 거래일 목록: 종목들의 날짜 합집합 중 충분히 많은 종목이 가진 날짜만
+    cnt = {}
+    for r in rows.values():
+        for k in r:
+            cnt[k] = cnt.get(k, 0) + 1
+    dates = sorted((k for k, c in cnt.items() if c >= 0.8 * len(rows)), reverse=True)
+    if NOW.weekday() < 5 and NOW.hour * 60 + NOW.minute < 15 * 60 + 40:
+        today = NOW.strftime("%y.%m.%d")
+        dates = [k for k in dates if k != today]  # 장중 값은 쓰지 않음
+    print("trading dates:", dates[:4])
+    if len(dates) < 2:
+        sys.exit("거래일 데이터 부족: 갱신 중단")
+    for key, dk in (("t", dates[0]), ("y", dates[1])):
+        rate = {n: r[dk] for n, r in rows.items() if dk in r}
+        if len(rate) < 0.8 * len(todo):
+            print("skip", key, dk, "coverage", len(rate)); continue
+        md, iso = label(dk, key)
+        out, stocks = pick_for(sectors, themes_by_code, todo, rate)
+        x = day[key]
+        x["date"] = f"{md} 국장 마감 기준 · 섹터·테마 중 평균 등락률(절댓값)이 가장 큰 {MAX_PICKS}개"
+        x["asof"] = iso
+        x["picks"], x["stocks"] = out, stocks
+        print(key, dk, [p["why"] for p in out])
+    d["updated"] = NOW.strftime("%Y-%m-%d %H:%M KST")
     json.dump(d, open("today.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("close done:", len(out), "picks")
+    print("done")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "close")
+    main(sys.argv[1] if len(sys.argv) > 1 else "refresh")
