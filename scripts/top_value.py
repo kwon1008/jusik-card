@@ -24,7 +24,9 @@ for i in range(12):
     rows = j.get("OutBlock_1") or []
     print(day, "rows", len(rows))
     if len(rows) > 500:
-        rows = [r for r in rows if r.get("ACC_TRDVAL")]
+        rows = [r for r in rows if re.fullmatch(r"[\d,]+", r.get("ACC_TRDVAL") or "") and re.fullmatch(r"[\d,]+", r.get("MKTCAP") or "")]
+        if len(rows) < 500:
+            print("휴장/미집계", day); continue
         rows.sort(key=lambda r: -int(r["ACC_TRDVAL"].replace(",", "")))
         out = {"date": day, "top": [{"rank": k + 1, "code": r["ISU_SRT_CD"], "name": r["ISU_ABBRV"], "market": r["MKT_NM"],
                "sector": r.get("SECT_TP_NM", ""), "value": int(r["ACC_TRDVAL"].replace(",", "")),
