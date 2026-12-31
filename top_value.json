@@ -1,0 +1,2005 @@
+{
+ "date": "20261230",
+ "top": [
+  {
+   "rank": 1,
+   "code": "005930",
+   "name": "삼성전자",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 1945185208350,
+   "cap": 1029529662868800,
+   "rate": "-2.76"
+  },
+  {
+   "rank": 2,
+   "code": "000660",
+   "name": "SK하이닉스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 1733023851000,
+   "cap": 794442180532000,
+   "rate": "-2.85"
+  },
+  {
+   "rank": 3,
+   "code": "263860",
+   "name": "지니언스",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 602510388650,
+   "cap": 829875440000,
+   "rate": "17.94"
+  },
+  {
+   "rank": 4,
+   "code": "005935",
+   "name": "삼성전자우",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 492253332350,
+   "cap": 117306669878600,
+   "rate": "-2.92"
+  },
+  {
+   "rank": 5,
+   "code": "0091L0",
+   "name": "엔키화이트햇",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 478402723350,
+   "cap": 1223056975600,
+   "rate": "5.39"
+  },
+  {
+   "rank": 6,
+   "code": "053800",
+   "name": "안랩",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 472062666000,
+   "cap": 4261451798000,
+   "rate": "0.92"
+  },
+  {
+   "rank": 7,
+   "code": "009150",
+   "name": "삼성전기",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 469882107495,
+   "cap": 64552002048000,
+   "rate": "-3.58"
+  },
+  {
+   "rank": 8,
+   "code": "480200",
+   "name": "인터엑스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 307526753065,
+   "cap": 254049286400,
+   "rate": "21.74"
+  },
+  {
+   "rank": 9,
+   "code": "273940",
+   "name": "데스틴파워",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 290793551185,
+   "cap": 174780848000,
+   "rate": "11.66"
+  },
+  {
+   "rank": 10,
+   "code": "064400",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 222998836300,
+   "cap": 10328042056800,
+   "rate": "3.70"
+  },
+  {
+   "rank": 11,
+   "code": "178320",
+   "name": "서진시스템",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 219810239900,
+   "cap": 2418306407550,
+   "rate": "7.97"
+  },
+  {
+   "rank": 12,
+   "code": "054920",
+   "name": "한컴위드",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 202058544620,
+   "cap": 238998676070,
+   "rate": "24.01"
+  },
+  {
+   "rank": 13,
+   "code": "0012G0",
+   "name": "다비오",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 197503896155,
+   "cap": 150547192320,
+   "rate": "8.80"
+  },
+  {
+   "rank": 14,
+   "code": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 195176768500,
+   "cap": 90236014632000,
+   "rate": "-3.25"
+  },
+  {
+   "rank": 15,
+   "code": "018260",
+   "name": "삼성에스디에스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 193386650750,
+   "cap": 23050355428000,
+   "rate": "0.85"
+  },
+  {
+   "rank": 16,
+   "code": "207940",
+   "name": "삼성바이오로직스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 189319706200,
+   "cap": 77260473041000,
+   "rate": "8.45"
+  },
+  {
+   "rank": 17,
+   "code": "006400",
+   "name": "삼성SDI",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 186495756750,
+   "cap": 36579834816500,
+   "rate": "0.64"
+  },
+  {
+   "rank": 18,
+   "code": "356680",
+   "name": "엑스게이트",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 181665096350,
+   "cap": 766392760200,
+   "rate": "-1.10"
+  },
+  {
+   "rank": 19,
+   "code": "068270",
+   "name": "셀트리온",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 169791811750,
+   "cap": 53970036442500,
+   "rate": "3.56"
+  },
+  {
+   "rank": 20,
+   "code": "100790",
+   "name": "미래에셋벤처투자",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 167813236075,
+   "cap": 1431599577100,
+   "rate": "10.22"
+  },
+  {
+   "rank": 21,
+   "code": "0015S0",
+   "name": "페스카로",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 163745069205,
+   "cap": 155006328300,
+   "rate": "21.69"
+  },
+  {
+   "rank": 22,
+   "code": "005380",
+   "name": "현대차",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 158520114250,
+   "cap": 64600611210000,
+   "rate": "-0.16"
+  },
+  {
+   "rank": 23,
+   "code": "028050",
+   "name": "삼성E&A",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 141243415950,
+   "cap": 13347600000000,
+   "rate": "-4.89"
+  },
+  {
+   "rank": 24,
+   "code": "053300",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 124085449150,
+   "cap": 415038381540,
+   "rate": "6.07"
+  },
+  {
+   "rank": 25,
+   "code": "035420",
+   "name": "NAVER",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 120870736200,
+   "cap": 24612451257900,
+   "rate": "-1.65"
+  },
+  {
+   "rank": 26,
+   "code": "009830",
+   "name": "한화솔루션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 117747432475,
+   "cap": 6139566232800,
+   "rate": "0.37"
+  },
+  {
+   "rank": 27,
+   "code": "203650",
+   "name": "드림시큐리티",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 116614213187,
+   "cap": 403258279060,
+   "rate": "6.44"
+  },
+  {
+   "rank": 28,
+   "code": "450080",
+   "name": "에코프로머티",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 113639807375,
+   "cap": 2821932719500,
+   "rate": "18.42"
+  },
+  {
+   "rank": 29,
+   "code": "086520",
+   "name": "에코프로",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "중견기업부",
+   "value": 110999705100,
+   "cap": 10726316008000,
+   "rate": "7.34"
+  },
+  {
+   "rank": 30,
+   "code": "0126Z0",
+   "name": "삼성에피스홀딩스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 110579519750,
+   "cap": 12192694010000,
+   "rate": "7.93"
+  },
+  {
+   "rank": 31,
+   "code": "373220",
+   "name": "LG에너지솔루션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 109015346750,
+   "cap": 85878000000000,
+   "rate": "3.53"
+  },
+  {
+   "rank": 32,
+   "code": "0158J0",
+   "name": "제논",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 107224137075,
+   "cap": 696234690000,
+   "rate": "29.79"
+  },
+  {
+   "rank": 33,
+   "code": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "중견기업부",
+   "value": 106232550250,
+   "cap": 12367567475200,
+   "rate": "9.96"
+  },
+  {
+   "rank": 34,
+   "code": "000250",
+   "name": "삼천당제약",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 105222693500,
+   "cap": 6122400192000,
+   "rate": "12.02"
+  },
+  {
+   "rank": 35,
+   "code": "0035S0",
+   "name": "빅웨이브로보틱스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 102492026525,
+   "cap": 297133933900,
+   "rate": "7.84"
+  },
+  {
+   "rank": 36,
+   "code": "028260",
+   "name": "삼성물산",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 96974503750,
+   "cap": 48488106719000,
+   "rate": "-3.55"
+  },
+  {
+   "rank": 37,
+   "code": "322000",
+   "name": "HD현대에너지솔루션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 91691408800,
+   "cap": 1266720000000,
+   "rate": "3.57"
+  },
+  {
+   "rank": 38,
+   "code": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 89422541500,
+   "cap": 41542020562500,
+   "rate": "-0.11"
+  },
+  {
+   "rank": 39,
+   "code": "042510",
+   "name": "라온시큐어",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 88347438550,
+   "cap": 311518475400,
+   "rate": "8.09"
+  },
+  {
+   "rank": 40,
+   "code": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 86888539950,
+   "cap": 27298195441800,
+   "rate": "-1.18"
+  },
+  {
+   "rank": 41,
+   "code": "105560",
+   "name": "KB금융",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 84112669150,
+   "cap": 50507533321600,
+   "rate": "-1.66"
+  },
+  {
+   "rank": 42,
+   "code": "051910",
+   "name": "LG화학",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 83713730500,
+   "cap": 20330594208000,
+   "rate": "3.04"
+  },
+  {
+   "rank": 43,
+   "code": "440110",
+   "name": "파두",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 83684610150,
+   "cap": 1649598157150,
+   "rate": "-3.65"
+  },
+  {
+   "rank": 44,
+   "code": "196170",
+   "name": "알테오젠",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 82843762200,
+   "cap": 13251249786600,
+   "rate": "0.85"
+  },
+  {
+   "rank": 45,
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 81811573200,
+   "cap": 35743311946800,
+   "rate": "-0.18"
+  },
+  {
+   "rank": 46,
+   "code": "277810",
+   "name": "레인보우로보틱스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 80854488500,
+   "cap": 10766921190000,
+   "rate": "2.97"
+  },
+  {
+   "rank": 47,
+   "code": "272210",
+   "name": "한화시스템",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 80412502800,
+   "cap": 15359146325700,
+   "rate": "2.52"
+  },
+  {
+   "rank": 48,
+   "code": "347700",
+   "name": "스피어",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 73395325650,
+   "cap": 1626445471100,
+   "rate": "0.96"
+  },
+  {
+   "rank": 49,
+   "code": "003670",
+   "name": "포스코퓨처엠",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 72693089450,
+   "cap": 16526207676000,
+   "rate": "3.45"
+  },
+  {
+   "rank": 50,
+   "code": "005490",
+   "name": "POSCO홀딩스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 71898220500,
+   "cap": 23178146647500,
+   "rate": "3.54"
+  },
+  {
+   "rank": 51,
+   "code": "000150",
+   "name": "두산",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 69603460000,
+   "cap": 9581777603000,
+   "rate": "-2.04"
+  },
+  {
+   "rank": 52,
+   "code": "108490",
+   "name": "로보티즈",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 68722614750,
+   "cap": 4232591578000,
+   "rate": "0.17"
+  },
+  {
+   "rank": 53,
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 68422318300,
+   "cap": 6600319182000,
+   "rate": "1.00"
+  },
+  {
+   "rank": 54,
+   "code": "012450",
+   "name": "한화에어로스페이스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 68337723500,
+   "cap": 38775677552000,
+   "rate": "-3.22"
+  },
+  {
+   "rank": 55,
+   "code": "060720",
+   "name": "KH바텍",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 66243354800,
+   "cap": 496042409900,
+   "rate": "0.96"
+  },
+  {
+   "rank": 56,
+   "code": "003490",
+   "name": "대한항공",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 66183791325,
+   "cap": 10936152087300,
+   "rate": "-0.34"
+  },
+  {
+   "rank": 57,
+   "code": "278470",
+   "name": "에이피알",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 62569523500,
+   "cap": 11343760965000,
+   "rate": "3.95"
+  },
+  {
+   "rank": 58,
+   "code": "032830",
+   "name": "삼성생명",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 60278596500,
+   "cap": 54000000000000,
+   "rate": "-1.64"
+  },
+  {
+   "rank": 59,
+   "code": "353200",
+   "name": "대덕전자",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 60236132150,
+   "cap": 3844636765000,
+   "rate": "-3.47"
+  },
+  {
+   "rank": 60,
+   "code": "352820",
+   "name": "하이브",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 59781544700,
+   "cap": 8263580461200,
+   "rate": "8.86"
+  },
+  {
+   "rank": 61,
+   "code": "027360",
+   "name": "아주IB투자",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 57886142100,
+   "cap": 638436236920,
+   "rate": "1.93"
+  },
+  {
+   "rank": 62,
+   "code": "034730",
+   "name": "SK",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 57326285500,
+   "cap": 37701405560000,
+   "rate": "-1.14"
+  },
+  {
+   "rank": 63,
+   "code": "271160",
+   "name": "하나에어로",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 55947717430,
+   "cap": 138293719200,
+   "rate": "2.23"
+  },
+  {
+   "rank": 64,
+   "code": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 54749495000,
+   "cap": 20803066588000,
+   "rate": "-3.13"
+  },
+  {
+   "rank": 65,
+   "code": "010060",
+   "name": "OCI홀딩스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 54466343500,
+   "cap": 4342182812000,
+   "rate": "-0.21"
+  },
+  {
+   "rank": 66,
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 54152422750,
+   "cap": 10010000000000,
+   "rate": "-0.11"
+  },
+  {
+   "rank": 67,
+   "code": "010120",
+   "name": "LS ELECTRIC",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 53636942300,
+   "cap": 23490000000000,
+   "rate": "-3.09"
+  },
+  {
+   "rank": 68,
+   "code": "078600",
+   "name": "대주전자재료",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 53364993250,
+   "cap": 1903341525600,
+   "rate": "5.39"
+  },
+  {
+   "rank": 69,
+   "code": "047050",
+   "name": "포스코인터내셔널",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 51057814850,
+   "cap": 10203521704000,
+   "rate": "5.65"
+  },
+  {
+   "rank": 70,
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 50024909000,
+   "cap": 20727102625000,
+   "rate": "-0.52"
+  },
+  {
+   "rank": 71,
+   "code": "471800",
+   "name": "에이엘로봇",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 49721765075,
+   "cap": 373804443600,
+   "rate": "2.15"
+  },
+  {
+   "rank": 72,
+   "code": "456010",
+   "name": "아이씨티케이",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 48928100525,
+   "cap": 421753319600,
+   "rate": "1.43"
+  },
+  {
+   "rank": 73,
+   "code": "307950",
+   "name": "현대오토에버",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 48797538750,
+   "cap": 13136087378000,
+   "rate": "-0.62"
+  },
+  {
+   "rank": 74,
+   "code": "055550",
+   "name": "신한지주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 48441833550,
+   "cap": 40041864039500,
+   "rate": "-1.37"
+  },
+  {
+   "rank": 75,
+   "code": "035720",
+   "name": "카카오",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 48006222300,
+   "cap": 13843723916400,
+   "rate": "0.80"
+  },
+  {
+   "rank": 76,
+   "code": "158430",
+   "name": "아톤",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 47631741420,
+   "cap": 217156156040,
+   "rate": "3.26"
+  },
+  {
+   "rank": 77,
+   "code": "486990",
+   "name": "노타",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 47249684425,
+   "cap": 505997772750,
+   "rate": "-0.63"
+  },
+  {
+   "rank": 78,
+   "code": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 46674088800,
+   "cap": 42437892882600,
+   "rate": "-0.37"
+  },
+  {
+   "rank": 79,
+   "code": "039490",
+   "name": "키움증권",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 45892439750,
+   "cap": 5875142784000,
+   "rate": "-6.08"
+  },
+  {
+   "rank": 80,
+   "code": "329180",
+   "name": "HD현대중공업",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 45839691750,
+   "cap": 29494104225000,
+   "rate": "-0.71"
+  },
+  {
+   "rank": 81,
+   "code": "328130",
+   "name": "루닛",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 42707572935,
+   "cap": 1203244188800,
+   "rate": "5.62"
+  },
+  {
+   "rank": 82,
+   "code": "035900",
+   "name": "JYP Ent.",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 42225179850,
+   "cap": 1893881823600,
+   "rate": "9.67"
+  },
+  {
+   "rank": 83,
+   "code": "011200",
+   "name": "HMM",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 42084528800,
+   "cap": 23297977859000,
+   "rate": "4.22"
+  },
+  {
+   "rank": 84,
+   "code": "114190",
+   "name": "강원에너지",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 41930881210,
+   "cap": 274030668620,
+   "rate": "29.99"
+  },
+  {
+   "rank": 85,
+   "code": "058970",
+   "name": "엠로",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 41040787880,
+   "cap": 262091232800,
+   "rate": "26.95"
+  },
+  {
+   "rank": 86,
+   "code": "493410",
+   "name": "넥스아이",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 40735883895,
+   "cap": 297077148720,
+   "rate": "2.86"
+  },
+  {
+   "rank": 87,
+   "code": "222800",
+   "name": "심텍",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "중견기업부",
+   "value": 40524052600,
+   "cap": 3934584886300,
+   "rate": "-1.49"
+  },
+  {
+   "rank": 88,
+   "code": "086790",
+   "name": "하나금융지주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 40415268700,
+   "cap": 30621782415200,
+   "rate": "-1.13"
+  },
+  {
+   "rank": 89,
+   "code": "090460",
+   "name": "비에이치",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 39094663720,
+   "cap": 719741336300,
+   "rate": "6.22"
+  },
+  {
+   "rank": 90,
+   "code": "316140",
+   "name": "우리금융지주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 38334881650,
+   "cap": 22101875640000,
+   "rate": "-1.80"
+  },
+  {
+   "rank": 91,
+   "code": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 37128562390,
+   "cap": 926858397120,
+   "rate": "2.87"
+  },
+  {
+   "rank": 92,
+   "code": "476830",
+   "name": "알지노믹스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 37037232075,
+   "cap": 1059730996000,
+   "rate": "15.69"
+  },
+  {
+   "rank": 93,
+   "code": "087010",
+   "name": "펩트론",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 36818393400,
+   "cap": 2672168310000,
+   "rate": "0.79"
+  },
+  {
+   "rank": 94,
+   "code": "310210",
+   "name": "보로노이",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 36799943750,
+   "cap": 4244039536000,
+   "rate": "-3.62"
+  },
+  {
+   "rank": 95,
+   "code": "095610",
+   "name": "테스",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 36230307700,
+   "cap": 1983060000000,
+   "rate": "-0.19"
+  },
+  {
+   "rank": 96,
+   "code": "058610",
+   "name": "에스피지",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 33895567500,
+   "cap": 2477211112000,
+   "rate": "0.00"
+  },
+  {
+   "rank": 97,
+   "code": "017670",
+   "name": "SK텔레콤",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 33824422900,
+   "cap": 16001858948500,
+   "rate": "0.00"
+  },
+  {
+   "rank": 98,
+   "code": "226950",
+   "name": "올릭스",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "기술성장기업부",
+   "value": 33568365550,
+   "cap": 2651503177200,
+   "rate": "-0.52"
+  },
+  {
+   "rank": 99,
+   "code": "229640",
+   "name": "LS에코에너지",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 33292283300,
+   "cap": 1791555421500,
+   "rate": "2.27"
+  },
+  {
+   "rank": 100,
+   "code": "000810",
+   "name": "삼성화재",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 33196111500,
+   "cap": 26967073692000,
+   "rate": "0.33"
+  },
+  {
+   "rank": 101,
+   "code": "340450",
+   "name": "지씨지놈",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 32995204400,
+   "cap": 352633323630,
+   "rate": "9.87"
+  },
+  {
+   "rank": 102,
+   "code": "475150",
+   "name": "SK이터닉스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 32884076025,
+   "cap": 1297952852400,
+   "rate": "2.14"
+  },
+  {
+   "rank": 103,
+   "code": "042700",
+   "name": "한미반도체",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 32856978900,
+   "cap": 15440576400000,
+   "rate": "-1.16"
+  },
+  {
+   "rank": 104,
+   "code": "437730",
+   "name": "삼현",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 32655748550,
+   "cap": 2575081709000,
+   "rate": "-1.50"
+  },
+  {
+   "rank": 105,
+   "code": "192820",
+   "name": "코스맥스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 32501003000,
+   "cap": 3745337970000,
+   "rate": "-0.15"
+  },
+  {
+   "rank": 106,
+   "code": "011070",
+   "name": "LG이노텍",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 32300220500,
+   "cap": 8412732238500,
+   "rate": "-0.84"
+  },
+  {
+   "rank": 107,
+   "code": "347850",
+   "name": "디앤디파마텍",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 32031510375,
+   "cap": 1762113638700,
+   "rate": "2.41"
+  },
+  {
+   "rank": 108,
+   "code": "052400",
+   "name": "코나아이",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 31928982650,
+   "cap": 727099159600,
+   "rate": "8.95"
+  },
+  {
+   "rank": 109,
+   "code": "096770",
+   "name": "SK이노베이션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 31751319650,
+   "cap": 16854562963600,
+   "rate": "2.78"
+  },
+  {
+   "rank": 110,
+   "code": "0159M0",
+   "name": "엠디에스코리아",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 31495002375,
+   "cap": 82669400000,
+   "rate": "2.46"
+  },
+  {
+   "rank": 111,
+   "code": "445680",
+   "name": "큐리옥스바이오시스템즈",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 31273578900,
+   "cap": 1345092918000,
+   "rate": "9.70"
+  },
+  {
+   "rank": 112,
+   "code": "468530",
+   "name": "프로티나",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 31250448150,
+   "cap": 1226008339200,
+   "rate": "2.22"
+  },
+  {
+   "rank": 113,
+   "code": "007660",
+   "name": "이수페타시스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 30648782400,
+   "cap": 5388236674600,
+   "rate": "-1.34"
+  },
+  {
+   "rank": 114,
+   "code": "006800",
+   "name": "미래에셋증권",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 30400235925,
+   "cap": 14851625744850,
+   "rate": "1.11"
+  },
+  {
+   "rank": 115,
+   "code": "281820",
+   "name": "케이씨텍",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 29829018650,
+   "cap": 2045201681300,
+   "rate": "-1.05"
+  },
+  {
+   "rank": 116,
+   "code": "121600",
+   "name": "나노신소재",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 29597106100,
+   "cap": 1174882527000,
+   "rate": "6.59"
+  },
+  {
+   "rank": 117,
+   "code": "095500",
+   "name": "미래나노텍",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 29461877605,
+   "cap": 222031592840,
+   "rate": "18.74"
+  },
+  {
+   "rank": 118,
+   "code": "138040",
+   "name": "메리츠금융지주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 29307906950,
+   "cap": 23160862583200,
+   "rate": "-0.22"
+  },
+  {
+   "rank": 119,
+   "code": "0161M0",
+   "name": "네오사피엔스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 29098928735,
+   "cap": 92153353160,
+   "rate": "24.87"
+  },
+  {
+   "rank": 120,
+   "code": "030530",
+   "name": "원익홀딩스",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 28983412000,
+   "cap": 2286244237600,
+   "rate": "-0.17"
+  },
+  {
+   "rank": 121,
+   "code": "448900",
+   "name": "한국피아이엠",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 28718025300,
+   "cap": 196204961100,
+   "rate": "7.67"
+  },
+  {
+   "rank": 122,
+   "code": "010170",
+   "name": "대한광통신",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 28379009680,
+   "cap": 2114604976000,
+   "rate": "-1.66"
+  },
+  {
+   "rank": 123,
+   "code": "181710",
+   "name": "NHN",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 28049569150,
+   "cap": 2731797542500,
+   "rate": "6.96"
+  },
+  {
+   "rank": 124,
+   "code": "170920",
+   "name": "엘티씨",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 27577277875,
+   "cap": 422565040000,
+   "rate": "-11.11"
+  },
+  {
+   "rank": 125,
+   "code": "950200",
+   "name": "소마젠",
+   "market": "KOSDAQ",
+   "sector": "외국기업(소속부없음)",
+   "value": 27319834820,
+   "cap": 168123103220,
+   "rate": "29.87"
+  },
+  {
+   "rank": 126,
+   "code": "466100",
+   "name": "클로봇",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 27148522850,
+   "cap": 897954883200,
+   "rate": "0.35"
+  },
+  {
+   "rank": 127,
+   "code": "067920",
+   "name": "이글루",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 27132905500,
+   "cap": 171759378780,
+   "rate": "2.56"
+  },
+  {
+   "rank": 128,
+   "code": "000720",
+   "name": "현대건설",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 26885062500,
+   "cap": 10111103462000,
+   "rate": "-2.68"
+  },
+  {
+   "rank": 129,
+   "code": "218410",
+   "name": "RFHIC",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 26805545450,
+   "cap": 2455769316000,
+   "rate": "0.87"
+  },
+  {
+   "rank": 130,
+   "code": "001440",
+   "name": "대한전선",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 26247844200,
+   "cap": 4213840814000,
+   "rate": "1.18"
+  },
+  {
+   "rank": 131,
+   "code": "136540",
+   "name": "윈스테크넷",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 25925529450,
+   "cap": 273224348500,
+   "rate": "1.60"
+  },
+  {
+   "rank": 132,
+   "code": "150900",
+   "name": "파수AI",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 25813072075,
+   "cap": 156832554800,
+   "rate": "10.11"
+  },
+  {
+   "rank": 133,
+   "code": "086280",
+   "name": "현대글로비스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 25760301500,
+   "cap": 17137500000000,
+   "rate": "0.88"
+  },
+  {
+   "rank": 134,
+   "code": "298380",
+   "name": "에이비엘바이오",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "기술성장기업부",
+   "value": 25504487700,
+   "cap": 3028921748300,
+   "rate": "2.08"
+  },
+  {
+   "rank": 135,
+   "code": "010140",
+   "name": "삼성중공업",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 25362790580,
+   "cap": 13587705934610,
+   "rate": "0.25"
+  },
+  {
+   "rank": 136,
+   "code": "053030",
+   "name": "바이넥스",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 25295141025,
+   "cap": 375541320120,
+   "rate": "29.98"
+  },
+  {
+   "rank": 137,
+   "code": "002990",
+   "name": "금호건설",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 24966666755,
+   "cap": 434451296840,
+   "rate": "4.86"
+  },
+  {
+   "rank": 138,
+   "code": "039030",
+   "name": "이오테크닉스",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 24899270750,
+   "cap": 3628107475000,
+   "rate": "0.68"
+  },
+  {
+   "rank": 139,
+   "code": "0088M0",
+   "name": "메쥬",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 24836424670,
+   "cap": 196649120000,
+   "rate": "7.65"
+  },
+  {
+   "rank": 140,
+   "code": "042660",
+   "name": "한화오션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 24816776800,
+   "cap": 16209268542600,
+   "rate": "0.57"
+  },
+  {
+   "rank": 141,
+   "code": "031980",
+   "name": "피에스케이홀딩스",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 24056623900,
+   "cap": 3283952758500,
+   "rate": "-0.13"
+  },
+  {
+   "rank": 142,
+   "code": "0147B0",
+   "name": "래블업",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 23804743405,
+   "cap": 336473190900,
+   "rate": "21.01"
+  },
+  {
+   "rank": 143,
+   "code": "211270",
+   "name": "AP위성",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 23746594940,
+   "cap": 215073655040,
+   "rate": "0.64"
+  },
+  {
+   "rank": 144,
+   "code": "456160",
+   "name": "지투지바이오",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 23727429375,
+   "cap": 809032587750,
+   "rate": "0.21"
+  },
+  {
+   "rank": 145,
+   "code": "403870",
+   "name": "HPSP",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 23709271250,
+   "cap": 3431910000000,
+   "rate": "1.58"
+  },
+  {
+   "rank": 146,
+   "code": "108860",
+   "name": "셀바스AI",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 23578072020,
+   "cap": 253268173900,
+   "rate": "3.63"
+  },
+  {
+   "rank": 147,
+   "code": "323280",
+   "name": "태성",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 23555099700,
+   "cap": 1584921162000,
+   "rate": "7.01"
+  },
+  {
+   "rank": 148,
+   "code": "128940",
+   "name": "한미약품",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 23199420500,
+   "cap": 5745642262500,
+   "rate": "2.61"
+  },
+  {
+   "rank": 149,
+   "code": "354320",
+   "name": "알멕",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 23038478500,
+   "cap": 453788051000,
+   "rate": "3.20"
+  },
+  {
+   "rank": 150,
+   "code": "261780",
+   "name": "아리바이오랩",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 22908126488,
+   "cap": 139278244560,
+   "rate": "-1.13"
+  },
+  {
+   "rank": 151,
+   "code": "036540",
+   "name": "SFA반도체",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 22837067850,
+   "cap": 1532770023960,
+   "rate": "-2.41"
+  },
+  {
+   "rank": 152,
+   "code": "066970",
+   "name": "엘앤에프",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 22802979750,
+   "cap": 3059739179200,
+   "rate": "1.90"
+  },
+  {
+   "rank": 153,
+   "code": "125490",
+   "name": "한라캐스트",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 22764233840,
+   "cap": 562136220800,
+   "rate": "-0.06"
+  },
+  {
+   "rank": 154,
+   "code": "356860",
+   "name": "티엘비",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 22535018250,
+   "cap": 1074852141000,
+   "rate": "0.11"
+  },
+  {
+   "rank": 155,
+   "code": "140410",
+   "name": "메지온",
+   "market": "KOSDAQ",
+   "sector": "투자주의환기종목(소속부없음)",
+   "value": 22463907950,
+   "cap": 2477163866000,
+   "rate": "-2.08"
+  },
+  {
+   "rank": 156,
+   "code": "009540",
+   "name": "HD한국조선해양",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 22318323750,
+   "cap": 19356447226000,
+   "rate": "0.18"
+  },
+  {
+   "rank": 157,
+   "code": "141080",
+   "name": "리가켐바이오",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "기술성장기업부",
+   "value": 22237952550,
+   "cap": 2636780785600,
+   "rate": "2.45"
+  },
+  {
+   "rank": 158,
+   "code": "047810",
+   "name": "한국항공우주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 21965176200,
+   "cap": 10848979409100,
+   "rate": "-1.94"
+  },
+  {
+   "rank": 159,
+   "code": "0039P0",
+   "name": "매드업",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 21880649085,
+   "cap": 289773684000,
+   "rate": "2.13"
+  },
+  {
+   "rank": 160,
+   "code": "411080",
+   "name": "샌즈랩",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 21854791535,
+   "cap": 128858864720,
+   "rate": "7.79"
+  },
+  {
+   "rank": 161,
+   "code": "240810",
+   "name": "원익IPS",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 21700299500,
+   "cap": 3406422729400,
+   "rate": "-0.57"
+  },
+  {
+   "rank": 162,
+   "code": "208370",
+   "name": "셀바스헬스케어",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 21497739150,
+   "cap": 68856008700,
+   "rate": "13.59"
+  },
+  {
+   "rank": 163,
+   "code": "032190",
+   "name": "다우데이타",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 21351396725,
+   "cap": 926860000000,
+   "rate": "7.32"
+  },
+  {
+   "rank": 164,
+   "code": "028670",
+   "name": "팬오션",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 21281269865,
+   "cap": 3137923035440,
+   "rate": "10.13"
+  },
+  {
+   "rank": 165,
+   "code": "170790",
+   "name": "파이오링크",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 21159836250,
+   "cap": 163771776000,
+   "rate": "-6.06"
+  },
+  {
+   "rank": 166,
+   "code": "071050",
+   "name": "한국금융지주",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 20965093600,
+   "cap": 8587375367200,
+   "rate": "0.78"
+  },
+  {
+   "rank": 167,
+   "code": "047040",
+   "name": "대우건설",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 20892670690,
+   "cap": 4815580638400,
+   "rate": "-2.09"
+  },
+  {
+   "rank": 168,
+   "code": "488280",
+   "name": "에스투더블유",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 20860621430,
+   "cap": 185095720880,
+   "rate": "1.67"
+  },
+  {
+   "rank": 169,
+   "code": "033780",
+   "name": "KT&G",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 20603967700,
+   "cap": 16343354356500,
+   "rate": "0.44"
+  },
+  {
+   "rank": 170,
+   "code": "443670",
+   "name": "에스피소프트",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 20496656085,
+   "cap": 157029088560,
+   "rate": "5.31"
+  },
+  {
+   "rank": 171,
+   "code": "050890",
+   "name": "쏠리드",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 19886068920,
+   "cap": 670544737110,
+   "rate": "0.72"
+  },
+  {
+   "rank": 172,
+   "code": "003550",
+   "name": "LG",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 19853565100,
+   "cap": 15965875622400,
+   "rate": "0.48"
+  },
+  {
+   "rank": 173,
+   "code": "078930",
+   "name": "GS",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 19477581750,
+   "cap": 6586290595500,
+   "rate": "-2.48"
+  },
+  {
+   "rank": 174,
+   "code": "237690",
+   "name": "에스티팜",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 19226260100,
+   "cap": 1945702661600,
+   "rate": "6.64"
+  },
+  {
+   "rank": 175,
+   "code": "377300",
+   "name": "카카오페이",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 19073349725,
+   "cap": 4547315942400,
+   "rate": "3.07"
+  },
+  {
+   "rank": 176,
+   "code": "454910",
+   "name": "두산로보틱스",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18942187050,
+   "cap": 3915126792000,
+   "rate": "1.34"
+  },
+  {
+   "rank": 177,
+   "code": "491000",
+   "name": "리브스메드",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 18910775275,
+   "cap": 700833770250,
+   "rate": "3.54"
+  },
+  {
+   "rank": 178,
+   "code": "009420",
+   "name": "한올바이오파마",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18605497700,
+   "cap": 3265039875000,
+   "rate": "0.48"
+  },
+  {
+   "rank": 179,
+   "code": "295310",
+   "name": "에이치브이엠",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 18530580150,
+   "cap": 1171203023100,
+   "rate": "2.60"
+  },
+  {
+   "rank": 180,
+   "code": "058470",
+   "name": "리노공업",
+   "market": "KOSDAQ GLOBAL",
+   "sector": "우량기업부",
+   "value": 18445010050,
+   "cap": 4084955160000,
+   "rate": "1.52"
+  },
+  {
+   "rank": 181,
+   "code": "016360",
+   "name": "삼성증권",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18311908500,
+   "cap": 7072560000000,
+   "rate": "-1.37"
+  },
+  {
+   "rank": 182,
+   "code": "003230",
+   "name": "삼양식품",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18248937000,
+   "cap": 8361644430000,
+   "rate": "-0.72"
+  },
+  {
+   "rank": 183,
+   "code": "064350",
+   "name": "현대로템",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18153477450,
+   "cap": 8087443911300,
+   "rate": "-1.85"
+  },
+  {
+   "rank": 184,
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 18145669250,
+   "cap": 2758983013600,
+   "rate": "0.88"
+  },
+  {
+   "rank": 185,
+   "code": "290550",
+   "name": "디케이티",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 18049387125,
+   "cap": 624038376000,
+   "rate": "-3.11"
+  },
+  {
+   "rank": 186,
+   "code": "010130",
+   "name": "고려아연",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 17787515000,
+   "cap": 20225906961000,
+   "rate": "1.79"
+  },
+  {
+   "rank": 187,
+   "code": "011780",
+   "name": "금호석유화학",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 17726639400,
+   "cap": 2893176821700,
+   "rate": "0.87"
+  },
+  {
+   "rank": 188,
+   "code": "0007C0",
+   "name": "아크릴",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 17547157435,
+   "cap": 157394350400,
+   "rate": "16.53"
+  },
+  {
+   "rank": 189,
+   "code": "434480",
+   "name": "모니터랩",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 17404350059,
+   "cap": 52134120500,
+   "rate": "21.87"
+  },
+  {
+   "rank": 190,
+   "code": "002380",
+   "name": "KCC",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 17188702500,
+   "cap": 3713946147500,
+   "rate": "-1.00"
+  },
+  {
+   "rank": 191,
+   "code": "119850",
+   "name": "지엔씨에너지",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 16960762950,
+   "cap": 555973124200,
+   "rate": "5.46"
+  },
+  {
+   "rank": 192,
+   "code": "0158S0",
+   "name": "엘리스",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 16583786400,
+   "cap": 595394224000,
+   "rate": "2.49"
+  },
+  {
+   "rank": 193,
+   "code": "000100",
+   "name": "유한양행",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 16534284800,
+   "cap": 5742030918000,
+   "rate": "2.77"
+  },
+  {
+   "rank": 194,
+   "code": "458870",
+   "name": "씨어스",
+   "market": "KOSDAQ",
+   "sector": "기술성장기업부",
+   "value": 16231065275,
+   "cap": 935626832800,
+   "rate": "6.09"
+  },
+  {
+   "rank": 195,
+   "code": "032820",
+   "name": "우리기술",
+   "market": "KOSDAQ",
+   "sector": "벤처기업부",
+   "value": 16185469945,
+   "cap": 1543269028470,
+   "rate": "3.53"
+  },
+  {
+   "rank": 196,
+   "code": "080220",
+   "name": "제주반도체",
+   "market": "KOSDAQ",
+   "sector": "우량기업부",
+   "value": 15958213075,
+   "cap": 1710086658450,
+   "rate": "-0.20"
+  },
+  {
+   "rank": 197,
+   "code": "038290",
+   "name": "마크로젠",
+   "market": "KOSDAQ",
+   "sector": "중견기업부",
+   "value": 15175617675,
+   "cap": 294344010000,
+   "rate": "0.18"
+  },
+  {
+   "rank": 198,
+   "code": "161890",
+   "name": "한국콜마",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 15147197100,
+   "cap": 2938832086500,
+   "rate": "0.48"
+  },
+  {
+   "rank": 199,
+   "code": "010950",
+   "name": "S-Oil",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 15138282150,
+   "cap": 11201987804000,
+   "rate": "1.12"
+  },
+  {
+   "rank": 200,
+   "code": "267250",
+   "name": "HD현대",
+   "market": "KOSPI",
+   "sector": "",
+   "value": 15054656950,
+   "cap": 12378216419500,
+   "rate": "-0.32"
+  }
+ ]
+}
