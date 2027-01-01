@@ -12,5 +12,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add top_value.json
+          git add top_value.json all_caps.json
           git diff --cached --quiet || (git commit -m "거래대금 상위 목록" && git push)

@@ -28,6 +28,7 @@ for i in range(12):
         if len(rows) < 500:
             print("휴장/미집계", day); continue
         rows.sort(key=lambda r: -int(r["ACC_TRDVAL"].replace(",", "")))
+        json.dump({"date": day, "all": [{"code": r["ISU_SRT_CD"], "name": r["ISU_ABBRV"], "market": r["MKT_NM"], "cap": int(r["MKTCAP"].replace(",", ""))} for r in rows]}, open("all_caps.json", "w", encoding="utf-8"), ensure_ascii=False)
         out = {"date": day, "top": [{"rank": k + 1, "code": r["ISU_SRT_CD"], "name": r["ISU_ABBRV"], "market": r["MKT_NM"],
                "sector": r.get("SECT_TP_NM", ""), "value": int(r["ACC_TRDVAL"].replace(",", "")),
                "cap": int(r["MKTCAP"].replace(",", "")), "rate": r.get("FLUC_RT")} for k, r in enumerate(rows[:200])]}
